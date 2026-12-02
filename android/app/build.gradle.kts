@@ -6,7 +6,6 @@ plugins {
 }
 
 import java.util.Properties
-import java.io.FileInputStream
 
 android {
     namespace = "com.prestamos.prestamos_app"
@@ -36,17 +35,41 @@ android {
     signingConfigs {
         create("release") {
             val keystoreFile = project.rootProject.file("key.properties")
-            val props = Properties()
-            if (keystoreFile.exists()) {
-                keystoreFile.inputStream().use { stream ->
-                    props.load(stream)
-                }
+            if (!keystoreFile.exists()) {
+                throw GradleException(
+                    "Missing android/key.properties. Run " +
+                        "tools/configure_release_signing.ps1 before building a release."
+                )
             }
 
-            storeFile = file(props.getProperty("storeFile") ?: "upload-keystore.jks")
-            storePassword = props.getProperty("storePassword")
-            keyAlias = props.getProperty("keyAlias")
-            keyPassword = props.getProperty("keyPassword")
+            val props = Properties()
+            keystoreFile.inputStream().use { stream ->
+                props.load(stream)
+            }
+
+            val storePath = props.getProperty("storeFile")?.trim().orEmpty()
+            val storePasswordValue = props.getProperty("storePassword")?.trim().orEmpty()
+            val aliasValue = props.getProperty("keyAlias")?.trim().orEmpty()
+            val keyPasswordValue = props.getProperty("keyPassword")?.trim().orEmpty()
+
+            if (storePath.isEmpty() || storePasswordValue.isEmpty() ||
+                aliasValue.isEmpty() || keyPasswordValue.isEmpty()
+            ) {
+                throw GradleException(
+                    "android/key.properties is incomplete. Configure the release " +
+                        "keystore locally; do not use the debug signing key."
+                )
+            }
+
+            val store = file(storePath)
+            if (!store.exists()) {
+                throw GradleException("Release keystore not found at the configured local path.")
+            }
+
+            storeFile = store
+            storePassword = storePasswordValue
+            keyAlias = aliasValue
+            keyPassword = keyPasswordValue
         }
     }
 

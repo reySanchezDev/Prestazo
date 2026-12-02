@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:prestamos_app/core/constants/app_status.dart';
 import 'package:prestamos_app/core/localization/locale_provider.dart';
 import 'package:prestamos_app/core/theme/app_typography.dart';
+import 'package:prestamos_app/core/widgets/widgets.dart';
 
 /// Status badge for visual status indication
 /// Uses [AppStatus] to determine colors and labels
@@ -45,7 +46,7 @@ class StatusBadge extends StatelessWidget {
             Icon(_getIconForStatus(status), size: 14, color: color),
             const SizedBox(width: 4),
           ],
-          Text(
+          AppText(
             label,
             style:
                 (isCompact
@@ -130,7 +131,7 @@ class StatusDot extends StatelessWidget {
   /// Identificador del estado para determinar el color.
   final String status;
 
-  /// Tamaño (diámetro) del punto en píxeles.
+  /// TamaÃƒÂ±o (diÃƒÂ¡metro) del punto en pÃƒÂ­xeles.
   final double size;
 
   @override

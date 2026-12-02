@@ -128,7 +128,7 @@ class ThemedTextStyles {
   TextStyle get labelSmall => _baseTextStyle.copyWith(
     fontSize: 11,
     fontWeight: FontWeight.w500,
-    color: _colors.outline,
+    color: _colors.onSurface,
     letterSpacing: 0.5,
   );
 

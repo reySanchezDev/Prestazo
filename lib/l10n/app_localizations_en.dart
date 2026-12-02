@@ -635,6 +635,21 @@ class SEn extends S {
   String get paymentBreakdown => 'Payment Breakdown';
 
   @override
+  String get reportConcept => 'Concept';
+
+  @override
+  String get reportAmount => 'Amount';
+
+  @override
+  String get reportInterestCollected => 'Interest Collected';
+
+  @override
+  String get reportLateFeeCollected => 'Late Fee Collected';
+
+  @override
+  String get reportOtherFees => 'Other Fees';
+
+  @override
   String get basedOn => 'Based on';
 
   @override
@@ -1170,6 +1185,14 @@ class SEn extends S {
 
   @override
   String get confirmDelete => 'Confirm deletion';
+
+  @override
+  String deleteItemConfirmation(String itemName) {
+    return 'Are you sure you want to delete \"$itemName\"?';
+  }
+
+  @override
+  String get cannotUndo => 'This action cannot be undone.';
 
   @override
   String get deleteLoanConfirmationMsg =>
@@ -2524,6 +2547,10 @@ class SEn extends S {
       'Cannot deactivate a plan with active loans';
 
   @override
+  String get cannotDeactivateCustomerWithLoans =>
+      'Cannot deactivate a customer with active loans';
+
+  @override
   String get cannotDeletePlanWithLoans =>
       'Cannot delete a plan with active loans';
 
@@ -2594,4 +2621,507 @@ class SEn extends S {
 
   @override
   String get ofAmount => 'Of';
+
+  @override
+  String workingCapitalIn(Object currency) {
+    return 'Working Capital in $currency';
+  }
+
+  @override
+  String get estimatedResult => 'Estimated result';
+
+  @override
+  String get useAmount => 'Use this amount';
+
+  @override
+  String get from => 'From';
+
+  @override
+  String get exchangeRate => 'Exchange rate';
+
+  @override
+  String get reportsMenu => 'Reports menu';
+
+  @override
+  String get financialConvention => 'Financial convention';
+
+  @override
+  String get financialConventionSubtitle =>
+      'Days/month, rounding and interest formulas';
+
+  @override
+  String get financialConventionDescription =>
+      'This setting defines how interest is calculated. Existing loans keep their original policy.';
+
+  @override
+  String get dayCountConvention => 'Day-count convention';
+
+  @override
+  String get selectConvention => 'Select a convention';
+
+  @override
+  String get standardCommercial => '30/360 (Commercial standard)';
+
+  @override
+  String get actualDays => 'Exact days';
+
+  @override
+  String get cycleProportion => 'Cycle proportion';
+
+  @override
+  String get daysPerMonth => 'Days per month';
+
+  @override
+  String get daysPerYear => 'Days per year';
+
+  @override
+  String get prorationRule => 'Proration rule';
+
+  @override
+  String get roundingPolicy => 'Rounding policy';
+
+  @override
+  String get decimals => 'Decimals';
+
+  @override
+  String get roundingMode => 'Mode';
+
+  @override
+  String get halfUp => 'Half up';
+
+  @override
+  String get bankersRounding => 'Banker\'s rounding';
+
+  @override
+  String get truncate => 'Truncate';
+
+  @override
+  String get roundUp => 'Round up';
+
+  @override
+  String get previewCalculation => 'Calculation preview';
+
+  @override
+  String get dailyRate => 'Daily rate';
+
+  @override
+  String get calculatedInterest => 'Calculated interest';
+
+  @override
+  String get financialPolicySaved => 'Financial policy saved successfully';
+
+  @override
+  String get errorLoadingFinancialPolicy => 'Error loading policy';
+
+  @override
+  String get errorSavingFinancialPolicy => 'Error saving policy';
+
+  @override
+  String get waitingForCustomer => 'Waiting for customer data...';
+
+  @override
+  String get selectPaymentFrequency => 'Please select a payment frequency';
+
+  @override
+  String get activeLoan => 'Active loan';
+
+  @override
+  String get loanCreatedSuccessfully => 'Loan created successfully';
+
+  @override
+  String get editableFields => 'Editable fields';
+
+  @override
+  String get loanStatus => 'Loan status';
+
+  @override
+  String get recalculateAndSave => 'Save and recalculate';
+
+  @override
+  String get recalculateInterest => 'Interest will be recalculated';
+
+  @override
+  String get additionalLoanNotes => 'Additional notes about the loan...';
+
+  @override
+  String get errorUpdatingLoan => 'Error updating';
+
+  @override
+  String get endDateOptional => 'End date (optional)';
+
+  @override
+  String get customerFullNameRequired => 'Full name *';
+
+  @override
+  String get customerDniRequired => 'ID number *';
+
+  @override
+  String get customerPhoneRequired => 'Phone *';
+
+  @override
+  String get customerAddressRequired => 'Address / Reference *';
+
+  @override
+  String get preferredPaymentDay => 'Preferred payment day';
+
+  @override
+  String get doNotLendCustomer => 'Mark customer as \"DO NOT LEND\"';
+
+  @override
+  String get restrictionReason => 'Restriction reason';
+
+  @override
+  String get selectImage => 'Select image';
+
+  @override
+  String get currencyCalculator => 'Currency calculator';
+
+  @override
+  String get errorLoadingPlans => 'Error loading plans';
+
+  @override
+  String get noFrequenciesFoundMessage => 'No frequencies found';
+
+  @override
+  String get betweenOneAndThirtyOne => 'Between 1 and 31';
+
+  @override
+  String get betweenThreeSixtyAndThreeSixtySix => 'Between 360 and 366';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get backupFolderDefault => 'Default folder (Internal)';
+
+  @override
+  String get backupDeleteWarning =>
+      'An automatic backup will be created before deleting.';
+
+  @override
+  String get discoverWhatYouCanDo => 'Discover what you can do';
+
+  @override
+  String get searchBackupFile => 'Search backup file...';
+
+  @override
+  String get restoreBackupTitle => 'Restore backup';
+
+  @override
+  String get restoreBackupConfirmation =>
+      'Are you sure you want to restore this backup?\n\nAn automatic backup of the current data will be created before restoring.\n\nYou will need to restart the app after restoring.';
+
+  @override
+  String get dataDeletedSuccessfully => 'Data deleted successfully';
+
+  @override
+  String get loanActiveWarning =>
+      'This customer already has an active loan.\n\nTo allow multiple loans per customer, enable the option in Settings → Business policies.';
+
+  @override
+  String get invalidLoanAmount => 'Invalid amount';
+
+  @override
+  String loanAmountBelowPlanMinimum(Object amount) {
+    return 'The amount is below the minimum allowed by the plan ($amount).';
+  }
+
+  @override
+  String loanAmountAbovePlanMaximum(Object amount) {
+    return 'The amount exceeds the maximum allowed by the plan ($amount).';
+  }
+
+  @override
+  String loanAmountExceedsAvailableCapital(Object amount, Object available) {
+    return 'The amount $amount exceeds the available balance of $available';
+  }
+
+  @override
+  String get loanSummary => 'Loan summary';
+
+  @override
+  String get notAvailable => 'No date';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get endDateInformative =>
+      'Informational - does not affect collection cycles';
+
+  @override
+  String get actual360 => 'Actual/360';
+
+  @override
+  String get actual365 => 'Actual/365';
+
+  @override
+  String get thirty365 => '30/365';
+
+  @override
+  String installmentLabel(String number) {
+    return 'Installment: $number';
+  }
+
+  @override
+  String get endDateLabel => 'End date (optional)';
+
+  @override
+  String get unknownError => 'Unknown';
+
+  @override
+  String get errorPrefix => 'Error';
+
+  @override
+  String get differentCurrenciesRequired => 'Currencies must be different';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get zeroAmountHint => '0';
+
+  @override
+  String get planTermHint => 'E.g. 12';
+
+  @override
+  String get loanNumberHint => 'A-000';
+
+  @override
+  String get receiptNumberHint => 'R-000';
+
+  @override
+  String get daysPerMonthHint => '30';
+
+  @override
+  String get daysPerYearHint => '360';
+
+  @override
+  String get dueToday => 'Due on:';
+
+  @override
+  String get overdueSince => 'Overdue since:';
+
+  @override
+  String get customerNameHint => 'E.g. John Smith';
+
+  @override
+  String get dniExample => 'E.g. 001-010100-0000A';
+
+  @override
+  String get aliasHint => 'E.g. Johnny (optional)';
+
+  @override
+  String get phoneHint => 'E.g. 8888-8888';
+
+  @override
+  String get addressHint => 'E.g. Two blocks north of the market';
+
+  @override
+  String get pinCoordinates => 'PIN (Coordinates)';
+
+  @override
+  String get pinHint => 'E.g. 12.123456, -86.123456 (optional)';
+
+  @override
+  String get preferredPaymentDayHint => 'E.g. 15 (optional, 1-31)';
+
+  @override
+  String get customerNotes => 'Notes';
+
+  @override
+  String get customerNotesHint => 'Notes about the customer...';
+
+  @override
+  String get restrictionReasonHint => 'Specify the reason...';
+
+  @override
+  String get nameRequired => 'Name is required';
+
+  @override
+  String get nameTooShort => 'Name is too short';
+
+  @override
+  String get dniRequired => 'ID number is required';
+
+  @override
+  String dniFormatError(String mask) {
+    return 'Format must be: $mask';
+  }
+
+  @override
+  String dniDigitAt(int position) {
+    return 'Position $position must be a digit';
+  }
+
+  @override
+  String dniLetterAt(int position) {
+    return 'Position $position must be a letter';
+  }
+
+  @override
+  String dniSeparatorAt(String separator, int position) {
+    return 'Missing separator \"$separator\" at position $position';
+  }
+
+  @override
+  String get phoneRequired => 'Phone is required';
+
+  @override
+  String get addressRequired => 'Address is required';
+
+  @override
+  String get invalidPaymentDay => 'Invalid day (1-31)';
+
+  @override
+  String dniLength(int length) {
+    return 'ID number must have $length characters';
+  }
+
+  @override
+  String get invalidDniFormat => 'Invalid ID number format';
+
+  @override
+  String duplicateDniDetails(String dni, String name, String phone) {
+    return 'A customer with ID number \"$dni\" already exists:\n\n• Name: $name\n• Phone: $phone\n\nTwo customers cannot be registered with the same ID number.';
+  }
+
+  @override
+  String get loadingRate => 'Loading rate...';
+
+  @override
+  String get canEditRate => 'You can edit the rate manually';
+
+  @override
+  String get dayRateApplied => 'Today\'s rate applied to the loan';
+
+  @override
+  String get restrictedByPlan => 'Restricted by plan';
+
+  @override
+  String baseCurrencyLabel(String symbol, String code) {
+    return 'Base currency: $symbol $code';
+  }
+
+  @override
+  String get disbursementDateTooOld =>
+      'The disbursement date cannot be more than one year old.';
+
+  @override
+  String get endDateBeforeDisbursement =>
+      'The end date cannot be before the disbursement date.';
+
+  @override
+  String get paymentComplete => 'Complete Payment';
+
+  @override
+  String get paymentPartial => 'Partial Payment';
+
+  @override
+  String get recoveryOfCapital => 'Capital Recovery';
+
+  @override
+  String officialRateMessage(String rate) {
+    return 'Official rate: $rate. The difference will be recorded as FX profit.';
+  }
+
+  @override
+  String collectFromCustomer(String amount) {
+    return 'Collect from Customer: $amount';
+  }
+
+  @override
+  String get saveActionProgress => 'Saving...';
+
+  @override
+  String profitOrLossCount(int count) {
+    return '$count loans with differential';
+  }
+
+  @override
+  String get deletePaymentsTitle => 'Delete PAYMENTS only?';
+
+  @override
+  String get deletePaymentsDescription =>
+      'All payment records will be deleted. Loans will return to pending status where applicable.';
+
+  @override
+  String get deleteLoansTitle => 'Delete LOANS?';
+
+  @override
+  String get deleteLoansDescription =>
+      'All loans and their associated payments will be deleted. Customers will be kept.';
+
+  @override
+  String get deleteCustomersTitle => 'Delete CUSTOMERS?';
+
+  @override
+  String get deleteCustomersDescription =>
+      'The selected customers will be deleted. (This deletes everything if there are no active loans)';
+
+  @override
+  String get automaticBackupWarning =>
+      '⚠️ An automatic backup will be created before deleting.';
+
+  @override
+  String get backupCreationFailedAbort =>
+      'The backup could not be created. Aborting.';
+
+  @override
+  String get selectBackupFolder => 'Select backup folder';
+
+  @override
+  String get systemLanguage => 'System';
+
+  @override
+  String get spanishLanguage => 'Spanish';
+
+  @override
+  String get englishLanguage => 'English';
+
+  @override
+  String get daysUnit => 'days';
+
+  @override
+  String get appErrorTitle => 'Application Error';
+
+  @override
+  String get conversionErrorMessage =>
+      'There is no exchange rate for today. Values may be inaccurate.';
+
+  @override
+  String get currentRateShort => 'Current Rate';
+
+  @override
+  String get balanceLabel => 'Balance';
+
+  @override
+  String get notAvailableValue => 'N/A';
+
+  @override
+  String get maxRate => 'Maximum 100%';
+
+  @override
+  String get exampleInterestRate => 'E.g. 10';
+
+  @override
+  String get noActiveLoansExchangeRate =>
+      'Active loans do not have exchange rates applied';
+
+  @override
+  String recoverLoanDescription(String symbol, String amount) {
+    return 'This option will close the loan by paying only the outstanding principal ($symbol $amount).';
+  }
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String get notProvided => 'Not provided';
+
+  @override
+  String get valueAtDisbursement => 'Value at Disbursement';
+
+  @override
+  String get valueAtCurrent => 'Current Value';
 }

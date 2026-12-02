@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:prestamos_app/core/theme/app_colors.dart';
 import 'package:prestamos_app/core/theme/app_typography.dart';
+import 'package:prestamos_app/core/theme/switch_theme.dart';
 
 /// PrestamosApp Theme Configuration
 /// Combines colors, typography, and component themes
@@ -20,10 +21,13 @@ class AppTheme {
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
         secondary: AppColors.accent,
+        surfaceContainerHighest: AppColors.surfaceVariant,
         onSecondary: AppColors.textOnAccent,
         onSurface: AppColors.textPrimary,
+        onSurfaceVariant: AppColors.textSecondary,
         error: AppColors.danger,
         outline: AppColors.border,
+        outlineVariant: AppColors.borderLight,
       ),
 
       // Component Themes
@@ -41,7 +45,7 @@ class AppTheme {
       snackBarTheme: _snackBarTheme(isDark: false),
       listTileTheme: _listTileTheme(isDark: false),
       tabBarTheme: _tabBarTheme(isDark: false),
-      switchTheme: _switchTheme(isDark: false),
+      switchTheme: buildSwitchTheme(isDark: false),
     );
   }
 
@@ -85,7 +89,7 @@ class AppTheme {
       snackBarTheme: _snackBarTheme(isDark: true),
       listTileTheme: _listTileTheme(isDark: true),
       tabBarTheme: _tabBarTheme(isDark: true),
-      switchTheme: _switchTheme(isDark: true),
+      switchTheme: buildSwitchTheme(isDark: true),
     );
   }
 
@@ -287,23 +291,4 @@ class AppTheme {
     labelStyle: AppTypography.labelMedium.copyWith(fontWeight: FontWeight.bold),
     unselectedLabelStyle: AppTypography.labelMedium,
   );
-
-  static SwitchThemeData _switchTheme({required bool isDark}) =>
-      SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return isDark ? AppColors.primaryDarkTheme : AppColors.primary;
-          }
-          return isDark ? AppColors.iconInactiveDark : Colors.grey;
-        }),
-        trackColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return (isDark ? AppColors.primaryDarkTheme : AppColors.primary)
-                .withValues(alpha: 0.5);
-          }
-          return isDark
-              ? AppColors.borderDark
-              : Colors.grey.withValues(alpha: 0.5);
-        }),
-      );
 }

@@ -74,11 +74,11 @@ class AppStatus {
       case 'INACTIVE':
       case 'VOIDED':
       case 'ANULLED':
-        return const Color(0xFF757575);
+        return AppColors.statusClosed;
 
       // Warning / Pending
       case 'PENDING':
-        return const Color(0xFFF57F17);
+        return AppColors.criticalUsage;
 
       // Info
       case 'PARTIAL':

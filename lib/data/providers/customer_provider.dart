@@ -2,6 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prestamos_app/data/models/customer.dart';
 import 'package:prestamos_app/data/providers/database_providers.dart';
 
+/// Internal error identifiers translated by the presentation layer.
+abstract final class CustomerErrorCodes {
+  /// Customer cannot be deactivated while active loans exist.
+  static const hasActiveLoans = 'customer_has_active_loans';
+}
+
 /// State for customers list
 class CustomersState {
   /// Crea el estado para la lista de clientes.
@@ -112,9 +118,7 @@ class CustomersNotifier extends StateNotifier<CustomersState> {
       // Check if customer has active loans
       final hasLoans = await repo.hasActiveLoans(customerId);
       if (hasLoans) {
-        state = state.copyWith(
-          error: 'No se puede desactivar un cliente con préstamos activos',
-        );
+        state = state.copyWith(error: CustomerErrorCodes.hasActiveLoans);
         return false;
       }
 

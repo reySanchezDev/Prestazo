@@ -30,13 +30,20 @@ class AppColors {
   static const Color success = Color(0xFF00B894);
 
   /// Color semántico para advertencias.
-  static const Color warning = Color(0xFFFDCB6E);
+  // Dark enough to carry white text in snackbars, banners and buttons.
+  static const Color warning = Color(0xFFB45309);
 
   /// Color semántico para errores o peligro.
   static const Color danger = Color(0xFFE74C3C);
 
   /// Color semántico para información.
   static const Color info = Color(0xFF3498DB);
+
+  /// Color para el umbral crítico de uso de capital.
+  static const Color criticalUsage = Color(0xFFFF9800);
+
+  /// Color de selección utilizado cuando no existe un color configurado.
+  static const Color selectionFallback = Color(0xFF2196F3);
 
   // Light Theme - Neutral Colors
   /// Color de fondo principal (Tema claro).
@@ -49,20 +56,58 @@ class AppColors {
   static const Color surfaceVariant = Color(0xFFF1F5F9);
 
   // Light Theme - Text Colors
+  /// Negro ahumado para texto principal sobre superficies claras.
+  ///
+  /// Es el token semántico central para evitar textos claros sobre fondos
+  /// claros en tarjetas, resúmenes y listas.
+  static const Color textSmokedBlack = Color(0xFF252525);
+
   /// Color de texto principal.
-  static const Color textPrimary = Color(0xFF1A1A2E);
+  static const Color textPrimary = textSmokedBlack;
 
   /// Color de texto secundario (de menor énfasis).
   static const Color textSecondary = Color(0xFF64748B);
 
   /// Color de texto terciario (mínimo énfasis).
-  static const Color textTertiary = Color(0xFF94A3B8);
+  // Must remain readable on the light surface; do not use the old low-contrast
+  // gray for visible text.
+  static const Color textTertiary = Color(0xFF5B6678);
 
   /// Color de texto sobre fondos primarios.
   static const Color textOnPrimary = Color(0xFFFFFFFF);
 
   /// Color de texto sobre fondos de acento.
   static const Color textOnAccent = Color(0xFFFFFFFF);
+
+  /// Texto sobre fondos de éxito.
+  static const Color onSuccess = Color(0xFFFFFFFF);
+
+  /// Texto sobre fondos de advertencia.
+  static const Color onWarning = Color(0xFFFFFFFF);
+
+  /// Texto sobre fondos de peligro.
+  static const Color onDanger = Color(0xFFFFFFFF);
+
+  /// Texto sobre fondos informativos.
+  static const Color onInfo = Color(0xFFFFFFFF);
+
+  /// Texto de alto contraste para superficies configurables.
+  static const Color onDynamicColor = Color(0xFFFFFFFF);
+
+  /// Texto atenuado sobre una superficie primaria.
+  static const Color onPrimaryMuted = Color(0x99FFFFFF);
+
+  /// Texto tenue sobre una superficie primaria.
+  static const Color onPrimarySubtle = Color(0xCCFFFFFF);
+
+  /// Overlay translúcido de una superficie primaria.
+  static const Color primaryOverlay = Color(0x26FFFFFF);
+
+  /// Sombra estándar para superficies claras.
+  static const Color shadowLight = Color(0x1A000000);
+
+  /// Color transparente para overlays y estados sin relleno.
+  static const Color transparent = Color(0x00000000);
 
   // Light Theme - Border Colors
   /// Color de bordes estándar.
@@ -105,13 +150,15 @@ class AppColors {
   static const Color errorDark = Color(0xFFFF4D6D);
 
   /// Color de advertencia en modo oscuro.
-  static const Color warningDark = Color(0xFFFFB020);
+  static const Color warningDark = Color(0xFFB45309);
 
   /// Color de información en modo oscuro.
   static const Color infoDark = Color(0xFF38BDF8);
 
   /// Color de éxito en modo oscuro.
-  static const Color successDark = Color(0xFF22C55E);
+  // Darkened enough to preserve white foreground text in dark-theme banners
+  // and snackbars (WCAG AA).
+  static const Color successDark = Color(0xFF15803D);
 
   // Dark Theme - Text Colors
   /// Color de texto principal (Tema oscuro).
@@ -148,6 +195,13 @@ class AppColors {
 
   /// Color para estado pendiente.
   static const Color statusPending = Color(0xFFFDCB6E);
+
+  /// Devuelve un texto legible sobre un color configurable por el usuario.
+  static Color contrastTextOn(Color background) {
+    return background.computeLuminance() > 0.179
+        ? textSmokedBlack
+        : onDynamicColor;
+  }
 
   // Gradient
   /// Gradiente basado en el color primario.

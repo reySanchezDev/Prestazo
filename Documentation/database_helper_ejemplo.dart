@@ -38,29 +38,24 @@ class DatabaseHelper {
 
   Future<void> _createDB(Database db, int version) async {
     // Habits Table
-    await db.execute(
-      '''
+    await db.execute('''
 CREATE TABLE habits(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT,
   created_at TEXT
-)''',
-    );
+)''');
 
     // Habit Completions Table
-    await db.execute(
-      '''
+    await db.execute('''
 CREATE TABLE habit_completions(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   habit_id INTEGER,
   date TEXT,
   FOREIGN KEY(habit_id) REFERENCES habits(id) ON DELETE CASCADE
-)''',
-    );
+)''');
 
     // Goals Table
-    await db.execute(
-      '''
+    await db.execute('''
 CREATE TABLE goals(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT NOT NULL,
@@ -70,24 +65,20 @@ CREATE TABLE goals(
   priority INTEGER NOT NULL DEFAULT 1,
   due_date TEXT,
   description TEXT
-)''',
-    );
+)''');
 
     // Comments Table
-    await db.execute(
-      '''
+    await db.execute('''
 CREATE TABLE comments(
   id TEXT PRIMARY KEY,
   goal_id INTEGER NOT NULL,
   content TEXT NOT NULL,
   created_at TEXT NOT NULL,
   FOREIGN KEY(goal_id) REFERENCES goals(id) ON DELETE CASCADE
-)''',
-    );
+)''');
 
     // Daily Tasks Table
-    await db.execute(
-      '''
+    await db.execute('''
 CREATE TABLE tasks_daily(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT NOT NULL,
@@ -98,39 +89,33 @@ CREATE TABLE tasks_daily(
   is_cancelled INTEGER NOT NULL DEFAULT 0,
   cancelled_at TEXT,
   move_count INTEGER NOT NULL DEFAULT 0
-)''',
-    );
+)''');
 
     // Task Comments Table
-    await db.execute(
-      '''
+    await db.execute('''
 CREATE TABLE task_comments(
   id TEXT PRIMARY KEY,
   task_id INTEGER NOT NULL,
   content TEXT NOT NULL,
   created_at TEXT NOT NULL,
   FOREIGN KEY(task_id) REFERENCES tasks_daily(id) ON DELETE CASCADE
-)''',
-    );
+)''');
 
     // Daily Reflections Table
-    await db.execute(
-      '''
+    await db.execute('''
 CREATE TABLE daily_reflections(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   date TEXT NOT NULL,
   emoji TEXT,
   reflection TEXT,
   created_at TEXT NOT NULL
-)''',
-    );
+)''');
   }
 
   Future<void> _upgradeDB(Database db, int oldVersion, int newVersion) async {
     if (oldVersion < 2) {
       // Daily Tasks Table
-      await db.execute(
-        '''
+      await db.execute('''
 CREATE TABLE tasks_daily(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT NOT NULL,
@@ -141,20 +126,17 @@ CREATE TABLE tasks_daily(
   is_cancelled INTEGER NOT NULL DEFAULT 0,
   cancelled_at TEXT,
   move_count INTEGER NOT NULL DEFAULT 0
-)''',
-      );
+)''');
 
       // Task Comments Table
-      await db.execute(
-        '''
+      await db.execute('''
 CREATE TABLE task_comments(
   id TEXT PRIMARY KEY,
   task_id INTEGER NOT NULL,
   content TEXT NOT NULL,
   created_at TEXT NOT NULL,
   FOREIGN KEY(task_id) REFERENCES tasks_daily(id) ON DELETE CASCADE
-)''',
-      );
+)''');
     }
 
     if (oldVersion < 3) {
@@ -173,8 +155,7 @@ CREATE TABLE task_comments(
 
     if (oldVersion < 5) {
       // Daily Reflections Table
-      await db.execute(
-        '''
+      await db.execute('''
 CREATE TABLE daily_reflections(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   date TEXT NOT NULL UNIQUE,
@@ -182,8 +163,7 @@ CREATE TABLE daily_reflections(
   reflection TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT
-)''',
-      );
+)''');
     }
 
     if (oldVersion < 6) {

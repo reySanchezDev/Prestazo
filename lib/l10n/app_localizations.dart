@@ -1309,6 +1309,36 @@ abstract class S {
   /// **'Desglose de Pagos'**
   String get paymentBreakdown;
 
+  /// No description provided for @reportConcept.
+  ///
+  /// In es, this message translates to:
+  /// **'Concepto'**
+  String get reportConcept;
+
+  /// No description provided for @reportAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto'**
+  String get reportAmount;
+
+  /// No description provided for @reportInterestCollected.
+  ///
+  /// In es, this message translates to:
+  /// **'Interés cobrado'**
+  String get reportInterestCollected;
+
+  /// No description provided for @reportLateFeeCollected.
+  ///
+  /// In es, this message translates to:
+  /// **'Mora cobrada'**
+  String get reportLateFeeCollected;
+
+  /// No description provided for @reportOtherFees.
+  ///
+  /// In es, this message translates to:
+  /// **'Otros cargos'**
+  String get reportOtherFees;
+
   /// No description provided for @basedOn.
   ///
   /// In es, this message translates to:
@@ -2340,6 +2370,18 @@ abstract class S {
   /// In es, this message translates to:
   /// **'Confirmar eliminación'**
   String get confirmDelete;
+
+  /// Confirmation message for deleting a named item
+  ///
+  /// In es, this message translates to:
+  /// **'¿Está seguro de eliminar \"{itemName}\"?'**
+  String deleteItemConfirmation(String itemName);
+
+  /// Warning that an action cannot be undone
+  ///
+  /// In es, this message translates to:
+  /// **'Esta acción no se puede deshacer.'**
+  String get cannotUndo;
 
   /// No description provided for @deleteLoanConfirmationMsg.
   ///
@@ -4785,6 +4827,12 @@ abstract class S {
   /// **'No se puede desactivar un plan con préstamos activos'**
   String get cannotDeactivatePlanWithLoans;
 
+  /// No description provided for @cannotDeactivateCustomerWithLoans.
+  ///
+  /// In es, this message translates to:
+  /// **'No se puede desactivar un cliente con préstamos activos'**
+  String get cannotDeactivateCustomerWithLoans;
+
   /// No description provided for @cannotDeletePlanWithLoans.
   ///
   /// In es, this message translates to:
@@ -4922,6 +4970,918 @@ abstract class S {
   /// In es, this message translates to:
   /// **'De'**
   String get ofAmount;
+
+  /// Etiqueta que muestra el capital de trabajo en una moneda
+  ///
+  /// In es, this message translates to:
+  /// **'Capital de trabajo en {currency}'**
+  String workingCapitalIn(Object currency);
+
+  /// No description provided for @estimatedResult.
+  ///
+  /// In es, this message translates to:
+  /// **'Resultado estimado'**
+  String get estimatedResult;
+
+  /// No description provided for @useAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar este monto'**
+  String get useAmount;
+
+  /// No description provided for @from.
+  ///
+  /// In es, this message translates to:
+  /// **'De'**
+  String get from;
+
+  /// No description provided for @exchangeRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Tasa de cambio'**
+  String get exchangeRate;
+
+  /// No description provided for @reportsMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Menú de reportes'**
+  String get reportsMenu;
+
+  /// No description provided for @financialConvention.
+  ///
+  /// In es, this message translates to:
+  /// **'Convención financiera'**
+  String get financialConvention;
+
+  /// No description provided for @financialConventionSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Días/mes, redondeo y fórmulas de interés'**
+  String get financialConventionSubtitle;
+
+  /// No description provided for @financialConventionDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta configuración define cómo se calculan los intereses. Los préstamos existentes mantienen su política original.'**
+  String get financialConventionDescription;
+
+  /// No description provided for @dayCountConvention.
+  ///
+  /// In es, this message translates to:
+  /// **'Convención de conteo de días'**
+  String get dayCountConvention;
+
+  /// No description provided for @selectConvention.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccione una convención'**
+  String get selectConvention;
+
+  /// No description provided for @standardCommercial.
+  ///
+  /// In es, this message translates to:
+  /// **'30/360 (Estándar comercial)'**
+  String get standardCommercial;
+
+  /// No description provided for @actualDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Días exactos'**
+  String get actualDays;
+
+  /// No description provided for @cycleProportion.
+  ///
+  /// In es, this message translates to:
+  /// **'Proporción del ciclo'**
+  String get cycleProportion;
+
+  /// No description provided for @daysPerMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Días por mes'**
+  String get daysPerMonth;
+
+  /// No description provided for @daysPerYear.
+  ///
+  /// In es, this message translates to:
+  /// **'Días por año'**
+  String get daysPerYear;
+
+  /// No description provided for @prorationRule.
+  ///
+  /// In es, this message translates to:
+  /// **'Regla de prorrateo'**
+  String get prorationRule;
+
+  /// No description provided for @roundingPolicy.
+  ///
+  /// In es, this message translates to:
+  /// **'Política de redondeo'**
+  String get roundingPolicy;
+
+  /// No description provided for @decimals.
+  ///
+  /// In es, this message translates to:
+  /// **'Decimales'**
+  String get decimals;
+
+  /// No description provided for @roundingMode.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo'**
+  String get roundingMode;
+
+  /// No description provided for @halfUp.
+  ///
+  /// In es, this message translates to:
+  /// **'Medio arriba'**
+  String get halfUp;
+
+  /// No description provided for @bankersRounding.
+  ///
+  /// In es, this message translates to:
+  /// **'Bancario'**
+  String get bankersRounding;
+
+  /// No description provided for @truncate.
+  ///
+  /// In es, this message translates to:
+  /// **'Truncar'**
+  String get truncate;
+
+  /// No description provided for @roundUp.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacia arriba'**
+  String get roundUp;
+
+  /// No description provided for @previewCalculation.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa del cálculo'**
+  String get previewCalculation;
+
+  /// No description provided for @dailyRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Tasa diaria'**
+  String get dailyRate;
+
+  /// No description provided for @calculatedInterest.
+  ///
+  /// In es, this message translates to:
+  /// **'Interés calculado'**
+  String get calculatedInterest;
+
+  /// No description provided for @financialPolicySaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Política financiera guardada exitosamente'**
+  String get financialPolicySaved;
+
+  /// No description provided for @errorLoadingFinancialPolicy.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al cargar la política'**
+  String get errorLoadingFinancialPolicy;
+
+  /// No description provided for @errorSavingFinancialPolicy.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al guardar la política'**
+  String get errorSavingFinancialPolicy;
+
+  /// No description provided for @waitingForCustomer.
+  ///
+  /// In es, this message translates to:
+  /// **'Esperando datos del cliente...'**
+  String get waitingForCustomer;
+
+  /// No description provided for @selectPaymentFrequency.
+  ///
+  /// In es, this message translates to:
+  /// **'Por favor seleccione una frecuencia de pago'**
+  String get selectPaymentFrequency;
+
+  /// No description provided for @activeLoan.
+  ///
+  /// In es, this message translates to:
+  /// **'Préstamo activo'**
+  String get activeLoan;
+
+  /// No description provided for @loanCreatedSuccessfully.
+  ///
+  /// In es, this message translates to:
+  /// **'Préstamo creado exitosamente'**
+  String get loanCreatedSuccessfully;
+
+  /// No description provided for @editableFields.
+  ///
+  /// In es, this message translates to:
+  /// **'Campos editables'**
+  String get editableFields;
+
+  /// No description provided for @loanStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado del préstamo'**
+  String get loanStatus;
+
+  /// No description provided for @recalculateAndSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar y recalcular'**
+  String get recalculateAndSave;
+
+  /// No description provided for @recalculateInterest.
+  ///
+  /// In es, this message translates to:
+  /// **'Recalculará los intereses'**
+  String get recalculateInterest;
+
+  /// No description provided for @additionalLoanNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas adicionales sobre el préstamo...'**
+  String get additionalLoanNotes;
+
+  /// No description provided for @errorUpdatingLoan.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al actualizar'**
+  String get errorUpdatingLoan;
+
+  /// No description provided for @endDateOptional.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha fin (opcional)'**
+  String get endDateOptional;
+
+  /// No description provided for @customerFullNameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre completo *'**
+  String get customerFullNameRequired;
+
+  /// No description provided for @customerDniRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'DNI (Cédula) *'**
+  String get customerDniRequired;
+
+  /// No description provided for @customerPhoneRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono *'**
+  String get customerPhoneRequired;
+
+  /// No description provided for @customerAddressRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Dirección / Referencia *'**
+  String get customerAddressRequired;
+
+  /// No description provided for @preferredPaymentDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Día preferido de pago'**
+  String get preferredPaymentDay;
+
+  /// No description provided for @doNotLendCustomer.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar cliente como \"NO PRESTAR\"'**
+  String get doNotLendCustomer;
+
+  /// No description provided for @restrictionReason.
+  ///
+  /// In es, this message translates to:
+  /// **'Motivo de restricción'**
+  String get restrictionReason;
+
+  /// No description provided for @selectImage.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionar imagen'**
+  String get selectImage;
+
+  /// No description provided for @currencyCalculator.
+  ///
+  /// In es, this message translates to:
+  /// **'Calculadora de divisas'**
+  String get currencyCalculator;
+
+  /// No description provided for @errorLoadingPlans.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al cargar los planes'**
+  String get errorLoadingPlans;
+
+  /// No description provided for @noFrequenciesFoundMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontraron frecuencias'**
+  String get noFrequenciesFoundMessage;
+
+  /// No description provided for @betweenOneAndThirtyOne.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre 1 y 31'**
+  String get betweenOneAndThirtyOne;
+
+  /// No description provided for @betweenThreeSixtyAndThreeSixtySix.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre 360 y 366'**
+  String get betweenThreeSixtyAndThreeSixtySix;
+
+  /// No description provided for @retry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get retry;
+
+  /// No description provided for @backupFolderDefault.
+  ///
+  /// In es, this message translates to:
+  /// **'Carpeta por defecto (Interna)'**
+  String get backupFolderDefault;
+
+  /// No description provided for @backupDeleteWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Se creará una copia de seguridad automática antes de borrar.'**
+  String get backupDeleteWarning;
+
+  /// No description provided for @discoverWhatYouCanDo.
+  ///
+  /// In es, this message translates to:
+  /// **'Descubre lo que puedes hacer'**
+  String get discoverWhatYouCanDo;
+
+  /// No description provided for @searchBackupFile.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar archivo de respaldo...'**
+  String get searchBackupFile;
+
+  /// No description provided for @restoreBackupTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurar respaldo'**
+  String get restoreBackupTitle;
+
+  /// No description provided for @restoreBackupConfirmation.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Está seguro de restaurar este respaldo?\n\nSe creará un respaldo de los datos actuales antes de restaurar.\n\nDeberá reiniciar la aplicación después de restaurar.'**
+  String get restoreBackupConfirmation;
+
+  /// No description provided for @dataDeletedSuccessfully.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos eliminados correctamente'**
+  String get dataDeletedSuccessfully;
+
+  /// No description provided for @loanActiveWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Este cliente ya tiene un préstamo activo.\n\nPara permitir múltiples préstamos por cliente, habilite la opción en Configuración → Políticas del negocio.'**
+  String get loanActiveWarning;
+
+  /// No description provided for @invalidLoanAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto inválido'**
+  String get invalidLoanAmount;
+
+  /// No description provided for @loanAmountBelowPlanMinimum.
+  ///
+  /// In es, this message translates to:
+  /// **'El monto es inferior al mínimo permitido por el plan ({amount}).'**
+  String loanAmountBelowPlanMinimum(Object amount);
+
+  /// No description provided for @loanAmountAbovePlanMaximum.
+  ///
+  /// In es, this message translates to:
+  /// **'El monto excede el máximo permitido por el plan ({amount}).'**
+  String loanAmountAbovePlanMaximum(Object amount);
+
+  /// No description provided for @loanAmountExceedsAvailableCapital.
+  ///
+  /// In es, this message translates to:
+  /// **'El monto {amount} sobrepasa el saldo disponible de {available}'**
+  String loanAmountExceedsAvailableCapital(Object amount, Object available);
+
+  /// No description provided for @loanSummary.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen del préstamo'**
+  String get loanSummary;
+
+  /// No description provided for @notAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha'**
+  String get notAvailable;
+
+  /// No description provided for @ok.
+  ///
+  /// In es, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @endDateInformative.
+  ///
+  /// In es, this message translates to:
+  /// **'Informativa - no afecta los ciclos de cobro'**
+  String get endDateInformative;
+
+  /// No description provided for @actual360.
+  ///
+  /// In es, this message translates to:
+  /// **'Actual/360'**
+  String get actual360;
+
+  /// No description provided for @actual365.
+  ///
+  /// In es, this message translates to:
+  /// **'Actual/365'**
+  String get actual365;
+
+  /// No description provided for @thirty365.
+  ///
+  /// In es, this message translates to:
+  /// **'30/365'**
+  String get thirty365;
+
+  /// No description provided for @installmentLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuota: {number}'**
+  String installmentLabel(String number);
+
+  /// No description provided for @endDateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha fin (opcional)'**
+  String get endDateLabel;
+
+  /// No description provided for @unknownError.
+  ///
+  /// In es, this message translates to:
+  /// **'Desconocido'**
+  String get unknownError;
+
+  /// No description provided for @errorPrefix.
+  ///
+  /// In es, this message translates to:
+  /// **'Error'**
+  String get errorPrefix;
+
+  /// Validation message when source and target currencies match
+  ///
+  /// In es, this message translates to:
+  /// **'Las monedas deben ser diferentes'**
+  String get differentCurrenciesRequired;
+
+  /// Status label for a cancelled loan
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelado'**
+  String get statusCancelled;
+
+  /// No description provided for @zeroAmountHint.
+  ///
+  /// In es, this message translates to:
+  /// **'0'**
+  String get zeroAmountHint;
+
+  /// No description provided for @planTermHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 12'**
+  String get planTermHint;
+
+  /// No description provided for @loanNumberHint.
+  ///
+  /// In es, this message translates to:
+  /// **'A-000'**
+  String get loanNumberHint;
+
+  /// No description provided for @receiptNumberHint.
+  ///
+  /// In es, this message translates to:
+  /// **'R-000'**
+  String get receiptNumberHint;
+
+  /// No description provided for @daysPerMonthHint.
+  ///
+  /// In es, this message translates to:
+  /// **'30'**
+  String get daysPerMonthHint;
+
+  /// No description provided for @daysPerYearHint.
+  ///
+  /// In es, this message translates to:
+  /// **'360'**
+  String get daysPerYearHint;
+
+  /// No description provided for @dueToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Vence el:'**
+  String get dueToday;
+
+  /// No description provided for @overdueSince.
+  ///
+  /// In es, this message translates to:
+  /// **'Vencido desde:'**
+  String get overdueSince;
+
+  /// No description provided for @customerNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: Juan Pérez García'**
+  String get customerNameHint;
+
+  /// No description provided for @dniExample.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 001-010100-0000A'**
+  String get dniExample;
+
+  /// No description provided for @aliasHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: Juanito (opcional)'**
+  String get aliasHint;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 8888-8888'**
+  String get phoneHint;
+
+  /// No description provided for @addressHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: Del mercado 2c al norte'**
+  String get addressHint;
+
+  /// No description provided for @pinCoordinates.
+  ///
+  /// In es, this message translates to:
+  /// **'PIN (Coordenadas)'**
+  String get pinCoordinates;
+
+  /// No description provided for @pinHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 12.123456, -86.123456 (opcional)'**
+  String get pinHint;
+
+  /// No description provided for @preferredPaymentDayHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 15 (opcional, 1-31)'**
+  String get preferredPaymentDayHint;
+
+  /// No description provided for @customerNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get customerNotes;
+
+  /// No description provided for @customerNotesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Observaciones sobre el cliente...'**
+  String get customerNotesHint;
+
+  /// No description provided for @restrictionReasonHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Especifique la razón...'**
+  String get restrictionReasonHint;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'El nombre es requerido'**
+  String get nameRequired;
+
+  /// No description provided for @nameTooShort.
+  ///
+  /// In es, this message translates to:
+  /// **'El nombre es muy corto'**
+  String get nameTooShort;
+
+  /// No description provided for @dniRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'El DNI es requerido'**
+  String get dniRequired;
+
+  /// No description provided for @dniFormatError.
+  ///
+  /// In es, this message translates to:
+  /// **'El formato debe ser: {mask}'**
+  String dniFormatError(String mask);
+
+  /// No description provided for @dniDigitAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Posición {position} debe ser un dígito'**
+  String dniDigitAt(int position);
+
+  /// No description provided for @dniLetterAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Posición {position} debe ser una letra'**
+  String dniLetterAt(int position);
+
+  /// No description provided for @dniSeparatorAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta el separador \"{separator}\" en posición {position}'**
+  String dniSeparatorAt(String separator, int position);
+
+  /// No description provided for @phoneRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'El teléfono es requerido'**
+  String get phoneRequired;
+
+  /// No description provided for @addressRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'La dirección es requerida'**
+  String get addressRequired;
+
+  /// No description provided for @invalidPaymentDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Día inválido (1-31)'**
+  String get invalidPaymentDay;
+
+  /// No description provided for @dniLength.
+  ///
+  /// In es, this message translates to:
+  /// **'El DNI debe tener {length} caracteres'**
+  String dniLength(int length);
+
+  /// No description provided for @invalidDniFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'El formato del DNI es inválido'**
+  String get invalidDniFormat;
+
+  /// No description provided for @duplicateDniDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya existe un cliente registrado con el DNI \"{dni}\":\n\n• Nombre: {name}\n• Teléfono: {phone}\n\nNo se puede registrar dos clientes con el mismo DNI.'**
+  String duplicateDniDetails(String dni, String name, String phone);
+
+  /// No description provided for @loadingRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando tasa...'**
+  String get loadingRate;
+
+  /// No description provided for @canEditRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Puede editar la tasa manualmente'**
+  String get canEditRate;
+
+  /// No description provided for @dayRateApplied.
+  ///
+  /// In es, this message translates to:
+  /// **'Tasa del día aplicada al préstamo'**
+  String get dayRateApplied;
+
+  /// No description provided for @restrictedByPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Restringido por Plan'**
+  String get restrictedByPlan;
+
+  /// No description provided for @baseCurrencyLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Moneda Base: {symbol} {code}'**
+  String baseCurrencyLabel(String symbol, String code);
+
+  /// No description provided for @disbursementDateTooOld.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha de desembolso no puede ser mayor a un año de antigüedad.'**
+  String get disbursementDateTooOld;
+
+  /// No description provided for @endDateBeforeDisbursement.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha fin no puede ser anterior a la fecha de desembolso.'**
+  String get endDateBeforeDisbursement;
+
+  /// No description provided for @paymentComplete.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago Completo'**
+  String get paymentComplete;
+
+  /// No description provided for @paymentPartial.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago Parcial'**
+  String get paymentPartial;
+
+  /// No description provided for @recoveryOfCapital.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperación de Capital'**
+  String get recoveryOfCapital;
+
+  /// No description provided for @officialRateMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Tasa oficial: {rate}. La diferencia se registrará como utilidad cambiaria.'**
+  String officialRateMessage(String rate);
+
+  /// No description provided for @collectFromCustomer.
+  ///
+  /// In es, this message translates to:
+  /// **'Cobrar al Cliente: {amount}'**
+  String collectFromCustomer(String amount);
+
+  /// No description provided for @saveActionProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardando...'**
+  String get saveActionProgress;
+
+  /// No description provided for @profitOrLossCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} préstamos con diferencial'**
+  String profitOrLossCount(int count);
+
+  /// No description provided for @deletePaymentsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar solo PAGOS?'**
+  String get deletePaymentsTitle;
+
+  /// No description provided for @deletePaymentsDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminarán todos los registros de pagos. Los préstamos volverán a estado pendiente si corresponde.'**
+  String get deletePaymentsDescription;
+
+  /// No description provided for @deleteLoansTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar PRÉSTAMOS?'**
+  String get deleteLoansTitle;
+
+  /// No description provided for @deleteLoansDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminarán todos los préstamos y sus pagos asociados. Los clientes se mantendrán.'**
+  String get deleteLoansDescription;
+
+  /// No description provided for @deleteCustomersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar CLIENTES?'**
+  String get deleteCustomersTitle;
+
+  /// No description provided for @deleteCustomersDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminarán los clientes seleccionados. (Esta opción borrará todo si no hay préstamos activos)'**
+  String get deleteCustomersDescription;
+
+  /// No description provided for @automaticBackupWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'⚠️ Se creará una copia de seguridad automática antes de borrar.'**
+  String get automaticBackupWarning;
+
+  /// No description provided for @backupCreationFailedAbort.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo crear el respaldo de seguridad. Abortando.'**
+  String get backupCreationFailedAbort;
+
+  /// No description provided for @selectBackupFolder.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionar carpeta para respaldos'**
+  String get selectBackupFolder;
+
+  /// No description provided for @systemLanguage.
+  ///
+  /// In es, this message translates to:
+  /// **'Sistema'**
+  String get systemLanguage;
+
+  /// No description provided for @spanishLanguage.
+  ///
+  /// In es, this message translates to:
+  /// **'Español'**
+  String get spanishLanguage;
+
+  /// No description provided for @englishLanguage.
+  ///
+  /// In es, this message translates to:
+  /// **'English'**
+  String get englishLanguage;
+
+  /// No description provided for @daysUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'días'**
+  String get daysUnit;
+
+  /// No description provided for @appErrorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Error de Aplicación'**
+  String get appErrorTitle;
+
+  /// No description provided for @conversionErrorMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay una tasa de cambio para hoy. Los valores pueden ser inexactos.'**
+  String get conversionErrorMessage;
+
+  /// No description provided for @currentRateShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Tasa Actual'**
+  String get currentRateShort;
+
+  /// No description provided for @balanceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo'**
+  String get balanceLabel;
+
+  /// No description provided for @notAvailableValue.
+  ///
+  /// In es, this message translates to:
+  /// **'N/D'**
+  String get notAvailableValue;
+
+  /// No description provided for @maxRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo 100%'**
+  String get maxRate;
+
+  /// No description provided for @exampleInterestRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 10'**
+  String get exampleInterestRate;
+
+  /// No description provided for @noActiveLoansExchangeRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Los préstamos activos no tienen tasas de cambio aplicadas'**
+  String get noActiveLoansExchangeRate;
+
+  /// No description provided for @recoverLoanDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta opci\\u00f3n cerrar\\u00e1 el pr\\u00e9stamo pagando solo el capital pendiente ({symbol} {amount}).'**
+  String recoverLoanDescription(String symbol, String amount);
+
+  /// No description provided for @select.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionar'**
+  String get select;
+
+  /// No description provided for @notProvided.
+  ///
+  /// In es, this message translates to:
+  /// **'No registrado'**
+  String get notProvided;
+
+  /// No description provided for @valueAtDisbursement.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor al Desembolso'**
+  String get valueAtDisbursement;
+
+  /// No description provided for @valueAtCurrent.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor Actual'**
+  String get valueAtCurrent;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

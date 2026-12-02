@@ -5,11 +5,14 @@ import 'package:prestamos_app/data/models/loan.dart';
 import 'package:prestamos_app/services/backup_service.dart';
 import 'package:sqflite/sqflite.dart';
 
+part 'loan_repository_statistics.dart';
+
 /// Repository for Loan CRUD operations
-class LoanRepository {
+class LoanRepository with LoanRepositoryStatistics {
   /// Crea un [LoanRepository] con el [DatabaseHelper] proporcionado.
   LoanRepository({DatabaseHelper? databaseHelper})
     : _databaseHelper = databaseHelper ?? DatabaseHelper();
+  @override
   final DatabaseHelper _databaseHelper;
 
   /// Get all loans
@@ -20,6 +23,7 @@ class LoanRepository {
   }
 
   /// Get active loans only
+  @override
   Future<List<Loan>> getActiveLoans() async {
     final db = await _databaseHelper.database;
     final maps = await db.query(
@@ -269,189 +273,5 @@ class LoanRepository {
   Future<int> deleteLoan(String loanId) async {
     final db = await _databaseHelper.database;
     return db.delete('loans', where: 'loan_id = ?', whereArgs: [loanId]);
-  }
-
-  /// Get loan count
-  Future<int> getLoanCount({String? status}) async {
-    final db = await _databaseHelper.database;
-    final result = await db.rawQuery(
-      status != null
-          ? 'SELECT COUNT(*) as count FROM loans WHERE status = ?'
-          : 'SELECT COUNT(*) as count FROM loans',
-      status != null ? [status] : null,
-    );
-    return Sqflite.firstIntValue(result) ?? 0;
-  }
-
-  /// Get count of loans with overdue cycles
-  Future<int> getOverdueLoanCount() async {
-    final db = await _databaseHelper.database;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-
-    // Get moratorium days from settings
-    var moratoriumDays = 0;
-    final settingsResult = await db.query(
-      'app_settings',
-      columns: ['moratorium_days'],
-      where: 'settings_id = ?',
-      whereArgs: ['global'],
-    );
-    if (settingsResult.isNotEmpty) {
-      moratoriumDays = (settingsResult.first['moratorium_days'] as int?) ?? 0;
-    }
-
-    // Calculate cutoff date: today - moratorium days
-    final cutoffDate = today.subtract(Duration(days: moratoriumDays));
-    final cutoffDateStr = cutoffDate.toIso8601String().split('T')[0];
-
-    final result = await db.rawQuery(
-      '''
-      SELECT COUNT(DISTINCT l.loan_id) as count 
-      FROM loans l
-      INNER JOIN billing_cycles bc ON l.loan_id = bc.loan_id
-      WHERE l.status IN ('${AppStatus.loanActive}', '${AppStatus.loanOverdue}')
-        AND (
-          (bc.due_date <= ? AND bc.status IN ('${AppStatus.cyclePending}', '${AppStatus.cyclePartial}'))
-          OR bc.status = '${AppStatus.cycleOverdue}'
-        )
-    ''',
-      [cutoffDateStr],
-    );
-
-    return Sqflite.firstIntValue(result) ?? 0;
-  }
-
-  /// Get total principal balance (active loans)
-  Future<double> getTotalPrincipalBalance() async {
-    final db = await _databaseHelper.database;
-    final result = await db.rawQuery(
-      'SELECT SUM(principal_balance) as total FROM loans WHERE status = ?',
-      [AppStatus.loanActive],
-    );
-    return (result.first['total'] as num?)?.toDouble() ?? 0.0;
-  }
-
-  /// Obtiene el saldo principal total agrupado por moneda para todos los préstamos activos.
-  Future<Map<String, double>> getTotalPrincipalBalanceByCurrency() async {
-    final db = await _databaseHelper.database;
-    final result = await db.rawQuery(
-      'SELECT currency_code, SUM(principal_balance) as total FROM loans WHERE status = ? GROUP BY currency_code',
-      [AppStatus.loanActive],
-    );
-
-    final totals = <String, double>{};
-    for (final row in result) {
-      final currency = row['currency_code'] as String? ?? 'NIO';
-      final total = (row['total'] as num?)?.toDouble() ?? 0.0;
-      totals[currency] = total;
-    }
-    return totals;
-  }
-
-  /// Get total principal balance normalized to BASE currency
-  /// Uses applied_exchange_rate (Contract Rate) for conversion
-  Future<double> getTotalNormalizedPrincipalBalance(String baseCurrency) async {
-    final db = await _databaseHelper.database;
-    // If currency equals base, use balance directly.
-    // If different, multiply by applied_exchange_rate to convert Foreign -> Base.
-    final result = await db.rawQuery(
-      '''
-      SELECT SUM(
-        CASE 
-          WHEN currency_code = ? THEN principal_balance 
-          ELSE principal_balance * COALESCE(applied_exchange_rate, 1) 
-        END
-      ) as total 
-      FROM loans 
-      WHERE status = ?
-      ''',
-      [baseCurrency, AppStatus.loanActive],
-    );
-    return (result.first['total'] as num?)?.toDouble() ?? 0.0;
-  }
-
-  /// Get total original principal (active loans)
-  Future<double> getTotalOriginalPrincipal() async {
-    final db = await _databaseHelper.database;
-    final result = await db.rawQuery(
-      'SELECT SUM(principal_original) as total FROM loans WHERE status = ?',
-      [AppStatus.loanActive],
-    );
-    return (result.first['total'] as num?)?.toDouble() ?? 0.0;
-  }
-
-  /// Obtiene el capital original total agrupado por moneda para todos los préstamos activos.
-  Future<Map<String, double>> getTotalOriginalPrincipalByCurrency() async {
-    final db = await _databaseHelper.database;
-    final result = await db.rawQuery(
-      'SELECT currency_code, SUM(principal_original) as total FROM loans WHERE status = ? GROUP BY currency_code',
-      [AppStatus.loanActive],
-    );
-
-    final totals = <String, double>{};
-    for (final row in result) {
-      final currency = row['currency_code'] as String? ?? 'NIO';
-      final total = (row['total'] as num?)?.toDouble() ?? 0.0;
-      totals[currency] = total;
-    }
-    return totals;
-  }
-
-  /// Check if loan has payments
-  Future<bool> hasPayments(String loanId) async {
-    final db = await _databaseHelper.database;
-    final result = await db.rawQuery(
-      'SELECT COUNT(*) as count FROM payments WHERE loan_id = ? AND status = ?',
-      [loanId, AppStatus.paymentValid],
-    );
-    return (Sqflite.firstIntValue(result) ?? 0) > 0;
-  }
-
-  /// Get projected monthly earnings based on active loans
-  Future<double> getProjectedMonthlyEarnings() async {
-    final activeLoans = await getActiveLoans();
-    double total = 0;
-    for (final loan in activeLoans) {
-      total += loan.principalBalance * (loan.monthlyInterestRate / 100);
-    }
-    return total;
-  }
-
-  /// Get projected monthly earnings based on active loans grouped by currency
-  Future<Map<String, double>> getProjectedMonthlyEarningsByCurrency() async {
-    final activeLoans = await getActiveLoans();
-    final totals = <String, double>{};
-    for (final loan in activeLoans) {
-      final currency = loan.currencyCode; // Assuming already uses 'NIO' if null
-      final monthlyReturn =
-          loan.principalBalance * (loan.monthlyInterestRate / 100);
-      totals[currency] = (totals[currency] ?? 0) + monthlyReturn;
-    }
-    return totals;
-  }
-
-  /// Check if customer is restricted
-  Future<Map<String, dynamic>?> checkCustomerRestriction(
-    String customerId,
-  ) async {
-    final db = await _databaseHelper.database;
-    final results = await db.query(
-      'customers',
-      columns: ['is_restricted', 'restriction_reason'],
-      where: 'customer_id = ?',
-      whereArgs: [customerId],
-    );
-
-    if (results.isNotEmpty) {
-      final isRestricted = (results.first['is_restricted'] as int?) == 1;
-      if (isRestricted) {
-        return {
-          'is_restricted': true,
-          'reason': results.first['restriction_reason'] as String?,
-        };
-      }
-    }
-    return null;
   }
 }

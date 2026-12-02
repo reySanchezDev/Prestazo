@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+import 'package:prestamos_app/core/localization/locale_provider.dart';
 import 'package:prestamos_app/core/theme/app_typography.dart';
 import 'package:prestamos_app/core/widgets/widgets.dart';
 import 'package:prestamos_app/data/providers/providers.dart';
@@ -103,8 +103,8 @@ class _CurrencyCalculatorModalState
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = S.of(context);
     final targetFiat = FiatCurrency.maybeFromCode(_targetCurrency);
-
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -118,8 +118,9 @@ class _CurrencyCalculatorModalState
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Calculadora de Divisas',
+              AppText(
+                l10n.currencyCalculator,
+                variant: TextVariant.titleMedium,
                 style: AppTypography.titleMedium.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -132,12 +133,11 @@ class _CurrencyCalculatorModalState
           ),
           const SizedBox(height: 24),
 
-          // Source Currency Row
           Row(
             children: [
               Expanded(
                 child: AppTextField(
-                  label: 'Monto ($_sourceCurrency)',
+                  label: '${l10n.paymentAmount} ($_sourceCurrency)',
                   controller: _amountController,
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
@@ -148,7 +148,7 @@ class _CurrencyCalculatorModalState
               const SizedBox(width: 12),
               Expanded(
                 child: _buildCurrencyPicker(
-                  label: 'De',
+                  label: l10n.from,
                   value: _sourceCurrency,
                   onChanged: (val) {
                     if (val != null) {
@@ -163,16 +163,18 @@ class _CurrencyCalculatorModalState
 
           const SizedBox(height: 16),
           Center(
-            child: Icon(Icons.arrow_downward, color: theme.colorScheme.outline),
+            child: Icon(
+              Icons.arrow_downward,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 16),
 
-          // Target Currency Row
           Row(
             children: [
               Expanded(
                 child: AppTextField(
-                  label: 'Tasa de Cambio',
+                  label: l10n.exchangeRate,
                   controller: _manualRateController,
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
@@ -190,7 +192,7 @@ class _CurrencyCalculatorModalState
               const SizedBox(width: 12),
               Expanded(
                 child: _buildCurrencyPicker(
-                  label: 'A',
+                  label: l10n.to,
                   value: _targetCurrency,
                   onChanged: (val) {
                     if (val != null) {
@@ -205,7 +207,6 @@ class _CurrencyCalculatorModalState
 
           const SizedBox(height: 24),
 
-          // Result Box
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -217,17 +218,19 @@ class _CurrencyCalculatorModalState
             ),
             child: Column(
               children: [
-                Text('Resultado Estimado', style: AppTypography.labelMedium),
+                AppText(l10n.estimatedResult, variant: TextVariant.labelMedium),
                 const SizedBox(height: 8),
-                Text(
+                AppText(
                   _calculatedResult.toStringAsFixed(2),
+                  variant: TextVariant.headlineMedium,
                   style: AppTypography.headlineMedium.copyWith(
                     color: theme.colorScheme.primary,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                Text(
+                AppText(
                   targetFiat?.name ?? _targetCurrency,
+                  variant: TextVariant.bodySmall,
                   style: AppTypography.bodySmall,
                 ),
               ],
@@ -243,7 +246,7 @@ class _CurrencyCalculatorModalState
               Navigator.pop(context);
             },
             icon: const Icon(Icons.check),
-            label: const Text('Usar este Monto'),
+            label: AppText(l10n.useAmount),
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 16),
               backgroundColor: theme.colorScheme.primary,
@@ -260,15 +263,10 @@ class _CurrencyCalculatorModalState
     required String value,
     required ValueChanged<String?> onChanged,
   }) {
-    // We would ideally reuse a proper picker widget, but for now a Dropdown is valid for "All World Currencies"
-    // if we limit to SealedCurrencies.list or a subset.
-    // For performance, let's use a simplified approach or reusable if exists.
-    // Given the prompt "include all world currencies", we'll use FiatCurrency.list
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: AppTypography.labelMedium),
+        AppText(label, variant: TextVariant.labelMedium),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           initialValue: FiatCurrency.list.any((c) => c.code == value)
@@ -280,12 +278,10 @@ class _CurrencyCalculatorModalState
             contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           ),
           items: [
-            // Optimization: Show common ones first + fetched rates?
-            // For now, full list might be slow but fulfills requirement "all world currencies"
             ...FiatCurrency.list.map(
               (currency) => DropdownMenuItem(
                 value: currency.code,
-                child: Text(
+                child: AppText(
                   '${currency.code} - ${currency.name}',
                   overflow: TextOverflow.ellipsis,
                 ),

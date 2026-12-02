@@ -3,7 +3,6 @@ import 'package:prestamos_app/data/models/payment_plan.dart';
 
 /// Repository for PaymentPlan CRUD operations
 class PaymentPlanRepository {
-
   /// Creates a PaymentPlanRepository
   PaymentPlanRepository({DatabaseHelper? dbHelper})
     : _dbHelper = dbHelper ?? DatabaseHelper();

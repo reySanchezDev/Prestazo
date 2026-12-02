@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:prestamos_app/core/localization/locale_provider.dart';
+import 'package:prestamos_app/core/theme/app_colors.dart';
+import 'package:prestamos_app/core/widgets/widgets.dart';
 
 /// Shows an elegant information dialog with the given [title] and [info].
 /// Uses Markdown for rich text formatting in the description.
@@ -15,15 +17,15 @@ void showAppInfoDialog(
   );
 }
 
-/// Widget encargado de renderizar el diálogo de información con soporte para Markdown.
+/// Widget encargado de renderizar el diÃƒÂ¡logo de informaciÃƒÂ³n con soporte para Markdown.
 class AppInfoDialog extends StatelessWidget {
-  /// Crea un [AppInfoDialog] con el título e información proporcionados.
+  /// Crea un [AppInfoDialog] con el tÃƒÂ­tulo e informaciÃƒÂ³n proporcionados.
   const AppInfoDialog({required this.title, required this.info, super.key});
 
-  /// Título que se muestra en la cabecera del diálogo.
+  /// TÃƒÂ­tulo que se muestra en la cabecera del diÃƒÂ¡logo.
   final String title;
 
-  /// Contenido textual del diálogo (soporta formato Markdown).
+  /// Contenido textual del diÃƒÂ¡logo (soporta formato Markdown).
   final String info;
 
   @override
@@ -33,7 +35,7 @@ class AppInfoDialog extends StatelessWidget {
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       elevation: 0, // We'll use our own shadow/decor
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
       child: Container(
         constraints: const BoxConstraints(maxWidth: 500),
         decoration: BoxDecoration(
@@ -41,7 +43,7 @@ class AppInfoDialog extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.1),
+              color: theme.colorScheme.shadow.withValues(alpha: 0.1),
               blurRadius: 20,
               offset: const Offset(0, 10),
             ),
@@ -77,7 +79,7 @@ class AppInfoDialog extends StatelessWidget {
                   ),
                   const SizedBox(width: 16),
                   Expanded(
-                    child: Text(
+                    child: AppText(
                       title,
                       style: theme.textTheme.titleLarge?.copyWith(
                         color: theme.colorScheme.onPrimaryContainer,
@@ -134,7 +136,7 @@ class AppInfoDialog extends StatelessWidget {
                         vertical: 12,
                       ),
                     ),
-                    child: Text(S.of(context).understood),
+                    child: AppText(S.of(context).understood),
                   ),
                 ],
               ),

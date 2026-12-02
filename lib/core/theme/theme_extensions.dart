@@ -40,7 +40,7 @@ extension ThemeX on BuildContext {
   Color get textSecondary => colorScheme.onSurfaceVariant;
 
   /// Color de texto terciario.
-  Color get textTertiary => colorScheme.outline;
+  Color get textTertiary => colorScheme.onSurfaceVariant;
 
   /// Colores semánticos adaptados al tema (peligro, éxito y advertencia).
   Color get danger => AppColors.danger;

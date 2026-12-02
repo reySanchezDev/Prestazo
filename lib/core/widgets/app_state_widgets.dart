@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:prestamos_app/core/localization/locale_provider.dart';
 import 'package:prestamos_app/core/theme/app_colors.dart';
 import 'package:prestamos_app/core/theme/app_typography.dart';
+import 'package:prestamos_app/core/widgets/widgets.dart';
 
 /// Empty state placeholder
 class AppEmptyState extends StatelessWidget {
@@ -14,19 +16,19 @@ class AppEmptyState extends StatelessWidget {
     this.onAction,
   });
 
-  /// Icono descriptivo del estado vacío.
+  /// Icono descriptivo del estado vacÃƒÂ­o.
   final IconData icon;
 
-  /// Título principal del mensaje de estado vacío.
+  /// TÃƒÂ­tulo principal del mensaje de estado vacÃƒÂ­o.
   final String title;
 
   /// Mensaje secundario detallado (opcional).
   final String? message;
 
-  /// Etiqueta para un botón de acción (opcional).
+  /// Etiqueta para un botÃƒÂ³n de acciÃƒÂ³n (opcional).
   final String? actionLabel;
 
-  /// Función a ejecutar cuando se presiona el botón de acción.
+  /// FunciÃƒÂ³n a ejecutar cuando se presiona el botÃƒÂ³n de acciÃƒÂ³n.
   final VoidCallback? onAction;
 
   @override
@@ -43,20 +45,24 @@ class AppEmptyState extends StatelessWidget {
                 color: AppColors.surfaceVariant,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 48, color: AppColors.textTertiary),
+              child: Icon(
+                icon,
+                size: 48,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 24),
-            Text(
+            AppText(
               title,
               style: AppTypography.headlineSmall,
               textAlign: TextAlign.center,
             ),
             if (message != null) ...[
               const SizedBox(height: 8),
-              Text(
+              AppText(
                 message!,
                 style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textSecondary,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -66,7 +72,7 @@ class AppEmptyState extends StatelessWidget {
               ElevatedButton.icon(
                 onPressed: onAction,
                 icon: const Icon(Icons.add),
-                label: Text(actionLabel!),
+                label: AppText(actionLabel!),
               ),
             ],
           ],
@@ -93,10 +99,10 @@ class AppLoading extends StatelessWidget {
           const CircularProgressIndicator(color: AppColors.primary),
           if (message != null) ...[
             const SizedBox(height: 16),
-            Text(
+            AppText(
               message!,
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
           ],
@@ -109,15 +115,15 @@ class AppLoading extends StatelessWidget {
 /// Error state placeholder
 class AppError extends StatelessWidget {
   /// Crea un [AppError] para mostrar advertencias o fallos.
-  const AppError({super.key, this.title = 'Error', this.message, this.onRetry});
+  const AppError({super.key, this.title, this.message, this.onRetry});
 
-  /// Título del error.
-  final String title;
+  /// TÃƒÂ­tulo del error.
+  final String? title;
 
   /// Mensaje detallado del error (opcional).
   final String? message;
 
-  /// Función opcional para reintentar la operación fallida.
+  /// FunciÃƒÂ³n opcional para reintentar la operaciÃƒÂ³n fallida.
   final VoidCallback? onRetry;
 
   @override
@@ -141,17 +147,17 @@ class AppError extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-            Text(
-              title,
+            AppText(
+              title ?? S.of(context).error,
               style: AppTypography.headlineSmall,
               textAlign: TextAlign.center,
             ),
             if (message != null) ...[
               const SizedBox(height: 8),
-              Text(
+              AppText(
                 message!,
                 style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textSecondary,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -161,7 +167,7 @@ class AppError extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh),
-                label: const Text('Reintentar'),
+                label: AppText(S.of(context).retry),
               ),
             ],
           ],

@@ -1,9 +1,14 @@
-Credenciales de Firma (¡GUARDA ESTO!)
-He generado un archivo android/app/upload-keystore.jks. No lo pierdas, o no podrás actualizar la app en el futuro.
+Firma de produccion de Prestazo
 
-Keystore: android/app/upload-keystore.jks
-Alias: upload
-Contraseña: prestazo123
-La configuración ya quedó guardada en android/key.properties para futuras compilaciones automáticas.
+La firma autorizada se configura localmente con:
 
-¡Estás listo para publicar!
+- Keystore: C:\Keys\Prestazo\prestazo-upload-keystore.jks
+- Alias: prestazo
+- Package ID: com.prestamos.prestamos_app
+- Huella SHA-256 autorizada: F7:A0:AF:0D:E6:A5:B7:61:00:DC:B0:48:87:C1:DB:09:F5:94:90:DE:28:32:73:69:FC:BD:6B
+
+Para configurar las contrasenas sin mostrarlas ni guardarlas en GitHub, ejecutar desde la raiz:
+
+    powershell -ExecutionPolicy Bypass -File .\tools\configure_release_signing.ps1
+
+No se guardan credenciales en este archivo. No usar la firma debug ni publicar automaticamente.

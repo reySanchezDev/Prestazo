@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:prestamos_app/core/theme/app_colors.dart';
 
 /// Un widget que aplica un desvanecimiento suave a los bordes superior e inferior.
 class PremiumFadedEdges extends StatelessWidget {
@@ -26,17 +27,18 @@ class PremiumFadedEdges extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final shadowColor = Theme.of(context).colorScheme.shadow;
     return ShaderMask(
       shaderCallback: (Rect bounds) {
         // Usamos una paleta con opacidades aún más bajas al inicio para evitar franjas.
         // La progresión es no-lineal para un efecto de 'neblina' premium.
         final fadeColors = [
-          Colors.transparent,
-          Colors.black.withValues(alpha: 0.05),
-          Colors.black.withValues(alpha: 0.15),
-          Colors.black.withValues(alpha: 0.4),
-          Colors.black.withValues(alpha: 0.8),
-          Colors.black,
+          AppColors.transparent,
+          shadowColor.withValues(alpha: 0.05),
+          shadowColor.withValues(alpha: 0.15),
+          shadowColor.withValues(alpha: 0.4),
+          shadowColor.withValues(alpha: 0.8),
+          shadowColor,
         ];
 
         final colors = <Color>[];
@@ -54,12 +56,12 @@ class PremiumFadedEdges extends StatelessWidget {
             (depth * 1.0) / bounds.height,
           ]);
         } else {
-          colors.add(Colors.black);
+          colors.add(shadowColor);
           stops.add(0);
         }
 
         // Centro (sólido)
-        colors.add(Colors.black);
+        colors.add(shadowColor);
         stops.add(0.5);
 
         // Definición de la parte inferior
@@ -74,7 +76,7 @@ class PremiumFadedEdges extends StatelessWidget {
             1,
           ]);
         } else {
-          colors.add(Colors.black);
+          colors.add(shadowColor);
           stops.add(1);
         }
 
@@ -134,16 +136,18 @@ class GlassBoundary extends StatelessWidget {
         child: Container(
           height: height,
           decoration: BoxDecoration(
-            color: (isDark ? Colors.black : Colors.white).withValues(
-              alpha: opacity,
-            ),
+            color:
+                (isDark ? theme.colorScheme.shadow : theme.colorScheme.surface)
+                    .withValues(alpha: opacity),
             borderRadius: borderRadius,
             border:
                 border ??
                 Border.all(
-                  color: (isDark ? Colors.white : Colors.black).withValues(
-                    alpha: 0.05,
-                  ),
+                  color:
+                      (isDark
+                              ? theme.colorScheme.onSurface
+                              : theme.colorScheme.shadow)
+                          .withValues(alpha: 0.05),
                   width: 0.5,
                 ),
           ),

@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prestamos_app/core/localization/locale_provider.dart';
+import 'package:prestamos_app/core/theme/app_colors.dart';
 import 'package:prestamos_app/core/theme/theme_provider.dart';
+import 'package:prestamos_app/core/widgets/widgets.dart';
 import 'package:prestamos_app/presentation/router.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -26,36 +28,13 @@ void main() async {
 
   // Custom error widget for release mode
   ErrorWidget.builder = (FlutterErrorDetails details) {
-    return Material(
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        color: Colors.white,
-        alignment: Alignment.center,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.error_outline, color: Colors.red, size: 48),
-            const SizedBox(height: 16),
-            const Text(
-              'Error de Aplicación',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              details.exception.toString(),
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.red),
-            ),
-          ],
-        ),
-      ),
-    );
+    return _LocalizedErrorWidget(details: details);
   };
 
   runApp(const ProviderScope(child: PrestamosApp()));
 }
 
-/// Widget principal de la aplicación con soporte para tema dinámico y localización.
+/// Widget principal de la aplicaciÃƒÂ³n con soporte para tema dinÃƒÂ¡mico y localizaciÃƒÂ³n.
 class PrestamosApp extends ConsumerWidget {
   /// Crea una instancia de [PrestamosApp].
   const PrestamosApp({super.key});
@@ -68,7 +47,7 @@ class PrestamosApp extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
 
     return MaterialApp.router(
-      title: 'PrestamosApp',
+      onGenerateTitle: (context) => S.of(context).appName,
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
       darkTheme: darkTheme,
@@ -101,6 +80,45 @@ class PrestamosApp extends ConsumerWidget {
         return AppLocales.en;
       },
       routerConfig: appRouter,
+    );
+  }
+}
+
+class _LocalizedErrorWidget extends StatelessWidget {
+  const _LocalizedErrorWidget({required this.details});
+
+  final FlutterErrorDetails details;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Theme.of(context).colorScheme.surface,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.error_outline,
+                color: AppColors.danger,
+                size: 48,
+              ),
+              const SizedBox(height: 16),
+              AppText(
+                S.of(context).appErrorTitle,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 8),
+              AppText(
+                S.of(context).genericError(details.exception.toString()),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

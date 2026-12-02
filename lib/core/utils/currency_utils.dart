@@ -1,5 +1,8 @@
 /// Utility to map country codes to currency codes
 class CurrencyUtils {
+  /// Símbolo usado mientras aún no se ha cargado la configuración monetaria.
+  static const String defaultDisplaySymbol = r'$';
+
   /// Obtiene el código de moneda a partir del código de país (ISO 3166-1 alpha-2).
   static String getCurrencyCodeFromCountry(String? countryCode) {
     if (countryCode == null) return 'USD';

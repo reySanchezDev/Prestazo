@@ -43,3 +43,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Android release signing credentials and local signing configuration
+/android/key.properties
+**/key.properties
+**/*.keystore
+**/*.jks
+/Keys/
+/APK_QA/*.apk

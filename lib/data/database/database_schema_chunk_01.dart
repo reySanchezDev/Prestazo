@@ -1,0 +1,71 @@
+part of 'database_helper.dart';
+
+mixin _DatabaseSchemaChunk01 on DatabaseHelperBase {
+  @override
+  Future<void> _databaseSchemaChunk01(Database db) async {
+    // AppSettings table
+    await db.execute('''
+      CREATE TABLE app_settings (
+        settings_id TEXT PRIMARY KEY DEFAULT 'global',
+        base_currency TEXT NOT NULL DEFAULT 'NIO',
+        capitalize_unpaid_interest INTEGER NOT NULL DEFAULT 0,
+        moratorium_days INTEGER NOT NULL DEFAULT 1,
+        payment_apply_order TEXT NOT NULL DEFAULT 'INTEREST_FIRST',
+        derive_biweekly_rate INTEGER NOT NULL DEFAULT 1,
+        receipt_next_number INTEGER NOT NULL DEFAULT 1,
+        available_capital REAL NOT NULL DEFAULT 0,
+        validate_capital INTEGER NOT NULL DEFAULT 0,
+        daily_accrual_enabled INTEGER NOT NULL DEFAULT 0,
+        allow_multiple_loans INTEGER NOT NULL DEFAULT 0,
+        validate_dni INTEGER NOT NULL DEFAULT 0,
+        loan_next_number INTEGER NOT NULL DEFAULT 1,
+        company_name TEXT,
+        show_company_name INTEGER NOT NULL DEFAULT 0,
+        company_ruc TEXT,
+        show_company_ruc INTEGER NOT NULL DEFAULT 0,
+        company_phone TEXT,
+        show_company_phone INTEGER NOT NULL DEFAULT 0,
+        company_cell TEXT,
+        show_company_cell INTEGER NOT NULL DEFAULT 0,
+        company_whatsapp TEXT,
+        show_company_whatsapp INTEGER NOT NULL DEFAULT 0,
+        company_address TEXT,
+        show_company_address INTEGER NOT NULL DEFAULT 0,
+        company_logo_path TEXT,
+        show_company_logo INTEGER NOT NULL DEFAULT 0,
+        backup_path TEXT,
+        share_receipts_whatsapp INTEGER NOT NULL DEFAULT 0,
+        show_disbursement_signatures INTEGER NOT NULL DEFAULT 1,
+        show_payment_signatures INTEGER NOT NULL DEFAULT 1,
+        disbursement_legend TEXT,
+        show_disbursement_legend INTEGER NOT NULL DEFAULT 0,
+        payment_legend TEXT,
+        show_payment_legend INTEGER NOT NULL DEFAULT 0,
+        enable_capital_restriction INTEGER NOT NULL DEFAULT 1,
+        capital_restriction_days INTEGER NOT NULL DEFAULT 10,
+        validate_dni_format INTEGER NOT NULL DEFAULT 0,
+        dni_mask TEXT,
+        report_currency TEXT NOT NULL DEFAULT 'NIO',
+        exchange_rate REAL NOT NULL DEFAULT 1.0,
+        backup_frequency TEXT DEFAULT 'NONE',
+        backup_retention_days INTEGER DEFAULT 30,
+        backup_on_loan_creation INTEGER DEFAULT 0,
+        backup_on_payment INTEGER DEFAULT 0,
+        backup_schedule_time TEXT,
+        backup_custom_name TEXT,
+        backup_retries INTEGER DEFAULT 3,
+        company_country_code TEXT,
+        recovery_priority TEXT NOT NULL DEFAULT 'CAPITAL_FIRST',
+        disbursement_rate_type TEXT NOT NULL DEFAULT 'SELL',
+        payment_rate_type TEXT NOT NULL DEFAULT 'BUY',
+        allow_manual_exchange_rate INTEGER NOT NULL DEFAULT 0,
+        payment_currency TEXT,
+        exchange_rate_applied REAL,
+        exchange_profit REAL,
+        collection_plan_days INTEGER NOT NULL DEFAULT 3,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )
+    ''');
+  }
+}

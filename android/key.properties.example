@@ -1,0 +1,6 @@
+# Copy/configure this file locally as android/key.properties.
+# Never commit android/key.properties or put real passwords in this example.
+storeFile=C:/Keys/Prestazo/prestazo-upload-keystore.jks
+storePassword=ASK_LOCALLY
+keyPassword=ASK_LOCALLY
+keyAlias=prestazo

@@ -182,6 +182,7 @@ class WhatsAppService {
         customer,
         allocations,
         settings,
+        locale: locale,
         nextInstallmentDate: nextInstallmentDate,
         paymentPeriod: paymentPeriod,
         installmentNumber: installmentNumber,

@@ -7,6 +7,7 @@
 /// - Cycle requirement validation
 library;
 
+import 'package:prestamos_app/core/utils/currency_utils.dart';
 import 'package:prestamos_app/data/models/billing_cycle.dart';
 import 'package:prestamos_app/data/models/loan.dart';
 import 'package:prestamos_app/l10n/app_localizations.dart';
@@ -55,7 +56,7 @@ class PaymentValidationService {
     required S s,
     int daysBeforeCycleForCapital = 10,
     bool enableCapitalRestriction = true,
-    String currencySymbol = r'C$',
+    String? currencySymbol,
   }) {
     if (amount <= 0) {
       return ValidationResult.failure(
@@ -63,6 +64,9 @@ class PaymentValidationService {
         errorMessage: s.invalidAmountMessage,
       );
     }
+
+    final resolvedCurrencySymbol =
+        currencySymbol ?? CurrencyUtils.getCurrencySymbol(loan.currencyCode);
 
     final calculation = _interestService.calculateTotalDebt(
       loan: loan,
@@ -79,7 +83,7 @@ class PaymentValidationService {
         return _validateCancel(
           amount,
           calculation.totalDebt,
-          currencySymbol,
+          resolvedCurrencySymbol,
           s,
         );
 
@@ -87,12 +91,17 @@ class PaymentValidationService {
         return _validateInterestOnly(
           amount,
           overdueInterestOnly,
-          currencySymbol,
+          resolvedCurrencySymbol,
           s,
         );
 
       case 'MIXED':
-        return _validateMixed(amount, overdueInterestOnly, currencySymbol, s);
+        return _validateMixed(
+          amount,
+          overdueInterestOnly,
+          resolvedCurrencySymbol,
+          s,
+        );
 
       case 'PRINCIPAL':
         return _validatePrincipal(
@@ -104,7 +113,7 @@ class PaymentValidationService {
           daysBeforeCycle: daysBeforeCycleForCapital,
           enableRestriction: enableCapitalRestriction,
           s: s,
-          currencySymbol: currencySymbol,
+          currencySymbol: resolvedCurrencySymbol,
         );
 
       default:

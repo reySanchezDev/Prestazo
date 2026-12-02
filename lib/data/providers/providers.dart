@@ -1,4 +1,5 @@
 // Providers barrel file
+export '../models/dashboard_stats.dart';
 export 'billing_cycle_provider.dart';
 export 'cobrar_provider.dart';
 export 'customer_category_provider.dart';

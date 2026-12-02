@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:prestamos_app/core/localization/locale_provider.dart';
 import 'package:prestamos_app/core/theme/app_typography.dart';
+import 'package:prestamos_app/core/utils/currency_utils.dart';
+import 'package:prestamos_app/core/widgets/widgets.dart';
 
 /// Reusable text field component with variants
 class AppTextField extends StatelessWidget {
@@ -39,7 +42,7 @@ class AppTextField extends StatelessWidget {
   /// Texto de ayuda debajo del campo.
   final String? helperText;
 
-  /// Texto de error (si hay una validación fallida).
+  /// Texto de error (si hay una validaciÃƒÂ³n fallida).
   final String? errorText;
 
   /// Controlador para gestionar el texto.
@@ -48,19 +51,19 @@ class AppTextField extends StatelessWidget {
   /// Tipo de teclado que se muestra.
   final TextInputType keyboardType;
 
-  /// Indica si el texto debe ocultarse (ej: contraseñas).
+  /// Indica si el texto debe ocultarse (ej: contraseÃƒÂ±as).
   final bool obscureText;
 
-  /// Indica si el campo está habilitado.
+  /// Indica si el campo estÃƒÂ¡ habilitado.
   final bool enabled;
 
   /// Indica si el campo es de solo lectura.
   final bool readOnly;
 
-  /// Cantidad máxima de líneas (null para multilínea ilimitado).
+  /// Cantidad mÃƒÂ¡xima de lÃƒÂ­neas (null para multilÃƒÂ­nea ilimitado).
   final int? maxLines;
 
-  /// Cantidad máxima de caracteres permitidos.
+  /// Cantidad mÃƒÂ¡xima de caracteres permitidos.
   final int? maxLength;
 
   /// Icono opcional al inicio del campo.
@@ -69,28 +72,28 @@ class AppTextField extends StatelessWidget {
   /// Widget opcional al final del campo.
   final Widget? suffix;
 
-  /// Función llamada cuando cambia el texto.
+  /// FunciÃƒÂ³n llamada cuando cambia el texto.
   final ValueChanged<String>? onChanged;
 
-  /// Función llamada al tocar el campo.
+  /// FunciÃƒÂ³n llamada al tocar el campo.
   final VoidCallback? onTap;
 
-  /// Función de validación del formulario.
+  /// FunciÃƒÂ³n de validaciÃƒÂ³n del formulario.
   final FormFieldValidator<String>? validator;
 
-  /// Lista de formateadores de entrada (ej: máscaras).
+  /// Lista de formateadores de entrada (ej: mÃƒÂ¡scaras).
   final List<TextInputFormatter>? inputFormatters;
 
   /// Nodo de enfoque para gestionar el foco manualmente.
   final FocusNode? focusNode;
 
-  /// Acción a ejecutar en el teclado (ej: done, search).
+  /// AcciÃƒÂ³n a ejecutar en el teclado (ej: done, search).
   final TextInputAction? textInputAction;
 
-  /// Función llamada al presionar "acción" en el teclado.
+  /// FunciÃƒÂ³n llamada al presionar "acciÃƒÂ³n" en el teclado.
   final ValueChanged<String>? onSubmitted;
 
-  /// Prefijo textual estático (ej: "$ ").
+  /// Prefijo textual estÃƒÂ¡tico (ej: "$ ").
   final String? prefixText;
 
   @override
@@ -102,7 +105,7 @@ class AppTextField extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (label != null) ...[
-          Text(
+          AppText(
             label!,
             style: AppTypography.labelMedium.copyWith(
               color: colorScheme.onSurface,
@@ -162,7 +165,8 @@ class AppMoneyField extends StatelessWidget {
     this.enabled = true,
     this.onChanged,
     this.validator,
-    this.currencySymbol = r'C$',
+    this.currencyCode = 'NIO',
+    this.currencySymbol,
   });
 
   /// Etiqueta del campo.
@@ -186,21 +190,26 @@ class AppMoneyField extends StatelessWidget {
   /// Validador de formulario.
   final FormFieldValidator<String>? validator;
 
-  /// Símbolo de moneda a mostrar como prefijo (ej: "$").
-  final String currencySymbol;
+  /// SÃƒÂ­mbolo de moneda a mostrar como prefijo (ej: "$").
+  final String currencyCode;
+
+  /// SÃƒÂ­mbolo explÃƒÂ­cito; si se omite se resuelve desde [currencyCode].
+  final String? currencySymbol;
 
   @override
   Widget build(BuildContext context) {
+    final resolvedCurrencySymbol =
+        currencySymbol ?? CurrencyUtils.getCurrencySymbol(currencyCode);
     return AppTextField(
       label: label,
-      hint: hint ?? '0.00',
+      hint: hint ?? S.of(context).zeroAmountHint,
       errorText: errorText,
       controller: controller,
       enabled: enabled,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       onChanged: onChanged,
       validator: validator,
-      prefixText: '$currencySymbol ',
+      prefixText: '$resolvedCurrencySymbol ',
       inputFormatters: [
         FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
       ],
@@ -210,7 +219,7 @@ class AppMoneyField extends StatelessWidget {
 
 /// Search input field
 class AppSearchField extends StatelessWidget {
-  /// Crea un [AppSearchField] con botón de limpieza incluido.
+  /// Crea un [AppSearchField] con botÃƒÂ³n de limpieza incluido.
   const AppSearchField({
     super.key,
     this.hint,
@@ -222,13 +231,13 @@ class AppSearchField extends StatelessWidget {
   /// Texto de sugerencia (por defecto "Buscar...").
   final String? hint;
 
-  /// Controlador del texto de búsqueda.
+  /// Controlador del texto de bÃƒÂºsqueda.
   final TextEditingController? controller;
 
-  /// Callback cuando el texto de búsqueda cambia.
+  /// Callback cuando el texto de bÃƒÂºsqueda cambia.
   final ValueChanged<String>? onChanged;
 
-  /// Callback cuando se presiona el botón de limpiar "X".
+  /// Callback cuando se presiona el botÃƒÂ³n de limpiar "X".
   final VoidCallback? onClear;
 
   @override
@@ -240,7 +249,7 @@ class AppSearchField extends StatelessWidget {
       onChanged: onChanged,
       style: AppTypography.bodyMedium.copyWith(color: colorScheme.onSurface),
       decoration: InputDecoration(
-        hintText: hint ?? 'Buscar...',
+        hintText: hint ?? S.of(context).searchHint,
         hintStyle: TextStyle(color: colorScheme.onSurfaceVariant),
         prefixIcon: Icon(Icons.search, color: colorScheme.onSurfaceVariant),
         suffixIcon: controller?.text.isNotEmpty ?? false

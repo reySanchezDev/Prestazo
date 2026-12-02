@@ -11,12 +11,14 @@ library;
 import 'package:prestamos_app/data/models/billing_cycle.dart';
 import 'package:prestamos_app/data/models/loan.dart';
 
+part 'interest_debt_calculation.dart';
+
 /// CENTRALIZED Loan Calculation Result
 ///
 /// This class is the SINGLE SOURCE OF TRUTH for all loan calculations.
 /// All UI components, validation, and reports MUST use this.
-/// Resultado centralizado de los cálculos de un préstamo.
-/// Esta clase es la única fuente de verdad para todos los cálculos.
+/// Resultado centralizado de los cÃ¡lculos de un prÃ©stamo.
+/// Esta clase es la Ãºnica fuente de verdad para todos los cÃ¡lculos.
 class LoanCalculationResult {
   /// Crea una instancia de [LoanCalculationResult].
   const LoanCalculationResult({
@@ -76,7 +78,7 @@ class LoanCalculationResult {
 typedef InterestCalculationResult = LoanCalculationResult;
 
 /// Result of payment allocation calculation
-/// Resultado de la distribución de un pago.
+/// Resultado de la distribuciÃ³n de un pago.
 class PaymentDistribution {
   /// Crea una instancia de [PaymentDistribution].
   const PaymentDistribution({
@@ -95,15 +97,15 @@ class PaymentDistribution {
   /// Monto destinado a cubrir el capital.
   final double toPrincipal;
 
-  /// Monto sobrante después de la distribución.
+  /// Monto sobrante despuÃ©s de la distribuciÃ³n.
   final double remainingAmount;
 }
 
-/// Servicio centralizado para cálculos de intereses.
-class InterestCalculationService {
+/// Servicio centralizado para cÃ¡lculos de intereses.
+class InterestCalculationService with InterestDebtCalculation {
   InterestCalculationService._();
 
-  /// Instancia única (singleton) de [InterestCalculationService].
+  /// Instancia Ãºnica (singleton) de [InterestCalculationService].
   static final InterestCalculationService instance =
       InterestCalculationService._();
 
@@ -245,185 +247,6 @@ class InterestCalculationService {
     );
   }
 
-  /// Calculate total debt for a loan based on payment type and settings
-  ///
-  /// [loan] - The loan being paid
-  /// [pendingCycles] - List of pending billing cycles (includes OVERDUE + PENDING)
-  /// [paymentDate] - Date of payment
-  /// [paymentType] - Type of payment: CANCEL, INTEREST, MIXED, PRINCIPAL
-  /// [dailyAccrualEnabled] - Whether to charge partial interest for current cycle days
-  InterestCalculationResult calculateTotalDebt({
-    required Loan loan,
-    required List<BillingCycle> pendingCycles,
-    required DateTime paymentDate,
-    required String paymentType,
-    required bool dailyAccrualEnabled,
-  }) {
-    final paymentDateOnly = DateTime(
-      paymentDate.year,
-      paymentDate.month,
-      paymentDate.day,
-    );
-
-    // SAFETY CHECK: If loan is fully paid (principal < 1), no pending interest
-    // SAFETY CHECK: If loan is fully paid (principal < 1) OR status is CLOSED/PAID
-    if (loan.principalBalance < 1 || !loan.isActive) {
-      return LoanCalculationResult(
-        overdueCycles: [],
-        currentCycle: null,
-        overdueInterest: 0,
-        currentCycleInterest: 0,
-        proportionalInterest: 0,
-        partialDays: 0,
-        totalPendingInterest: 0,
-        principalBalance: loan.principalBalance,
-      );
-    }
-
-    // Separate OVERDUE cycles from CURRENT (running) cycle
-    final overdueCycles = <BillingCycle>[];
-    BillingCycle? currentCycle;
-
-    for (final cycle in pendingCycles) {
-      final dueDate = DateTime(
-        cycle.dueDate.year,
-        cycle.dueDate.month,
-        cycle.dueDate.day,
-      );
-
-      if (dueDate.isBefore(paymentDateOnly)) {
-        // Cycle is overdue (due date passed)
-        overdueCycles.add(cycle);
-      } else {
-        // Cycle is current (due date not yet passed)
-        // Take the earliest one as current
-        if (currentCycle == null ||
-            cycle.periodStartDate.isBefore(currentCycle.periodStartDate)) {
-          currentCycle = cycle;
-        }
-      }
-    }
-
-    // Sum all OVERDUE cycle interest (full interest for completed cycles)
-    final overdueInterest = overdueCycles.fold<double>(
-      0,
-      (sum, c) => sum + c.interestPending,
-    );
-    double currentCycleInterest = 0;
-    double partialInterest = 0;
-    var partialDays = 0;
-
-    if (currentCycle != null) {
-      final cycleStart = DateTime(
-        currentCycle.periodStartDate.year,
-        currentCycle.periodStartDate.month,
-        currentCycle.periodStartDate.day,
-      );
-
-      // For CANCEL: Calculate proportional interest for current cycle
-      // This ensures fair billing when cancelling mid-cycle
-      if (paymentType == 'CANCEL') {
-        // Days elapsed in current cycle (from cycle start to payment date)
-        partialDays = paymentDateOnly.difference(cycleStart).inDays;
-        if (partialDays < 1) partialDays = 1;
-
-        // V32: Use policy-based calculation from loan snapshot
-        // If loanProrationRule == 'EXACT_DAYS': use actual calendar days
-        // If loanProrationRule == 'CYCLE_PROPORTION': use cycle length
-        final useExactDays = loan.loanProrationRule == 'EXACT_DAYS';
-        final daysPerMonth = loan.loanDaysPerMonth ?? 30;
-
-        if (useExactDays) {
-          // EXACT_DAYS: interest = principal * (rate/100) * (partialDays / daysPerMonth)
-          // This uses the configured days per month (30, or from policy)
-          final monthlyInterest =
-              loan.principalBalance * (loan.monthlyInterestRate / 100);
-          partialInterest = monthlyInterest * partialDays / daysPerMonth;
-        } else {
-          // CYCLE_PROPORTION: proportional to cycle length (original behavior)
-          final cycleEnd = DateTime(
-            currentCycle.periodEndDate.year,
-            currentCycle.periodEndDate.month,
-            currentCycle.periodEndDate.day,
-          );
-          final cycleLengthDays = cycleEnd.difference(cycleStart).inDays;
-          final effectiveCycleLength = cycleLengthDays > 0
-              ? cycleLengthDays
-              : daysPerMonth;
-
-          // Proportional interest = expected interest * (days elapsed / cycle length)
-          final expectedInterest = currentCycle.interestExpected;
-          partialInterest =
-              expectedInterest * partialDays / effectiveCycleLength;
-        }
-        currentCycleInterest = _roundMoney(partialInterest);
-      } else if (paymentType == 'INTEREST') {
-        // INTEREST (Solo Interés): DO NOT include current cycle per fix.md #3A
-        // "excepto intereses de los días del ciclo corriente"
-        currentCycleInterest = 0;
-      } else if (paymentType == 'MIXED') {
-        // MIXED:
-        // 1. Level Installment: MUST include full current cycle interest (part of fixed installment)
-        // 2. Standard Loan: DO NOT include current cycle per fix.md #3
-        final isLevelInstallment =
-            loan.planId != null && (loan.distributeCapitalAndInterest ?? false);
-
-        if (isLevelInstallment) {
-          currentCycleInterest = currentCycle.interestPending;
-        } else {
-          currentCycleInterest = 0;
-        }
-      } else {
-        // PRINCIPAL or other: no current cycle interest
-        currentCycleInterest = 0;
-      }
-    }
-
-    // FIX: If CANCEL and loan has Level Installments (schedule),
-    // we must collect sum of all pending installments (Full Contract Value)
-    // instead of just Principal + Current Interest.
-    double? totalOverrideAmount;
-
-    if (paymentType == 'CANCEL') {
-      // FIX: Check if loan has a payment plan (planId) NOT just cycle fields
-      // Cycles may have installmentExpected set even for non-plan loans
-      final hasPlanId = loan.planId != null;
-
-      if (hasPlanId && pendingCycles.isNotEmpty) {
-        // Sum of all pending installments (This includes Principal + Interest for the whole term)
-        totalOverrideAmount = pendingCycles.fold<double>(
-          0,
-          (sum, c) => sum + (c.installmentPending ?? 0),
-        );
-      }
-      // For Non-Plan loans: DO NOT override - use the original calculation
-      // which correctly handles Overdue + Current/Proportional interest
-    }
-
-    final totalPendingInterestRaw = overdueInterest + currentCycleInterest;
-
-    // If override exists, we calculate the implied "pending interest"
-    // so that (Principal + PendingInterest) == TotalOverride
-    // Use Max(0) to avoid negative interest
-    final totalPendingInterest = totalOverrideAmount != null
-        ? (totalOverrideAmount - loan.principalBalance)
-        : totalPendingInterestRaw;
-    final finalPendingInterest = totalPendingInterest < 0
-        ? 0.0
-        : totalPendingInterest;
-
-    return LoanCalculationResult(
-      overdueCycles: overdueCycles,
-      currentCycle: currentCycle,
-      overdueInterest: _roundMoney(overdueInterest),
-      currentCycleInterest: _roundMoney(currentCycleInterest),
-      proportionalInterest: _roundMoney(partialInterest),
-      partialDays: partialDays,
-      totalPendingInterest: _roundMoney(finalPendingInterest),
-      principalBalance: loan.principalBalance,
-    );
-  }
-
   /// Calculate monthly interest for a loan
   double calculateMonthlyInterest(Loan loan) {
     return _roundMoney(
@@ -443,5 +266,6 @@ class InterestCalculationService {
   }
 
   /// Round to 2 decimal places for money
+  @override
   double _roundMoney(double value) => (value * 100).round() / 100;
 }

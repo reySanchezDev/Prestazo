@@ -33,6 +33,11 @@ class MockBillingCycleRepository extends Mock
   }
 
   @override
+  Future<void> insertBillingCycles(List<BillingCycle> cycles) async {
+    _cycles.addAll(cycles);
+  }
+
+  @override
   Future<List<BillingCycle>> getPendingCyclesByLoan(String loanId) async =>
       _cycles.where((c) => c.status != 'PAID').toList();
 

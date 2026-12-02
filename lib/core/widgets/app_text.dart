@@ -60,8 +60,18 @@ class AppText extends StatelessWidget {
     this.variant = TextVariant.bodyMedium,
     this.color,
     this.textAlign,
+    this.textDirection,
+    this.softWrap = true,
     this.maxLines,
     this.overflow,
+    this.semanticsLabel,
+    this.textScaler,
+    this.locale,
+    this.strutStyle,
+    this.textWidthBasis,
+    this.textHeightBehavior,
+    this.selectionColor,
+    this.style,
     this.fontWeight,
     this.fontStyle,
     this.letterSpacing,
@@ -79,11 +89,41 @@ class AppText extends StatelessWidget {
   /// Alineación del texto.
   final TextAlign? textAlign;
 
+  /// Direccion del texto.
+  final TextDirection? textDirection;
+
+  /// Permite el ajuste automatico de linea.
+  final bool? softWrap;
+
   /// Número máximo de líneas permitido.
   final int? maxLines;
 
   /// Comportamiento del texto cuando desborda.
   final TextOverflow? overflow;
+
+  /// Etiqueta semantica opcional.
+  final String? semanticsLabel;
+
+  /// Escala de texto aplicada por accesibilidad.
+  final TextScaler? textScaler;
+
+  /// Locale usado para resolver la fuente.
+  final Locale? locale;
+
+  /// Configuracion tipografica de las lineas.
+  final StrutStyle? strutStyle;
+
+  /// Regla de ancho del texto.
+  final TextWidthBasis? textWidthBasis;
+
+  /// Comportamiento vertical del texto.
+  final TextHeightBehavior? textHeightBehavior;
+
+  /// Color de seleccion.
+  final Color? selectionColor;
+
+  /// Estilo adicional para ajustes específicos sin abandonar el componente.
+  final TextStyle? style;
 
   /// Peso de la fuente (opcional).
   final FontWeight? fontWeight;
@@ -96,19 +136,30 @@ class AppText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = _getStyle().copyWith(
-      color: color,
-      fontWeight: fontWeight,
-      fontStyle: fontStyle,
-      letterSpacing: letterSpacing,
-    );
+    final resolvedStyle = _getStyle()
+        .merge(style)
+        .copyWith(
+          color: color,
+          fontWeight: fontWeight,
+          fontStyle: fontStyle,
+          letterSpacing: letterSpacing,
+        );
 
     return Text(
       text,
-      style: style,
+      style: resolvedStyle,
       textAlign: textAlign,
+      textDirection: textDirection,
+      softWrap: softWrap,
       maxLines: maxLines,
       overflow: overflow,
+      semanticsLabel: semanticsLabel,
+      textScaler: textScaler,
+      locale: locale,
+      strutStyle: strutStyle,
+      textWidthBasis: textWidthBasis,
+      textHeightBehavior: textHeightBehavior,
+      selectionColor: selectionColor,
     );
   }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:prestamos_app/core/theme/app_colors.dart';
 import 'package:prestamos_app/core/theme/app_typography.dart';
+import 'package:prestamos_app/core/widgets/widgets.dart';
 
 /// Reusable card component with optional header and actions
 class AppCard extends StatelessWidget {
@@ -19,19 +20,19 @@ class AppCard extends StatelessWidget {
     this.trailing,
   });
 
-  /// Título opcional de la tarjeta.
+  /// TÃƒÂ­tulo opcional de la tarjeta.
   final String? title;
 
-  /// Subtítulo opcional de la tarjeta.
+  /// SubtÃƒÂ­tulo opcional de la tarjeta.
   final String? subtitle;
 
   /// Widget principal que se muestra en el cuerpo de la tarjeta.
   final Widget child;
 
-  /// Lista de widgets de acción que se muestran al final de la tarjeta.
+  /// Lista de widgets de acciÃƒÂ³n que se muestran al final de la tarjeta.
   final List<Widget>? actions;
 
-  /// Acción a ejecutar al presionar la tarjeta completa.
+  /// AcciÃƒÂ³n a ejecutar al presionar la tarjeta completa.
   final VoidCallback? onTap;
 
   /// Espaciado interno de la tarjeta.
@@ -43,10 +44,10 @@ class AppCard extends StatelessWidget {
   /// Indica si se debe mostrar el borde de la tarjeta.
   final bool showBorder;
 
-  /// Widget que se muestra antes del título.
+  /// Widget que se muestra antes del tÃƒÂ­tulo.
   final Widget? leading;
 
-  /// Widget que se muestra después del título o al final de la cabecera.
+  /// Widget que se muestra despuÃƒÂ©s del tÃƒÂ­tulo o al final de la cabecera.
   final Widget? trailing;
 
   @override
@@ -65,7 +66,7 @@ class AppCard extends StatelessWidget {
         if (subtitle != null) ...[
           Padding(
             padding: const EdgeInsets.only(top: 4, bottom: 12),
-            child: Text(
+            child: AppText(
               subtitle!,
               style: AppTypography.bodySmall.copyWith(
                 color: colorScheme.onSurfaceVariant,
@@ -94,7 +95,9 @@ class AppCard extends StatelessWidget {
             ? null
             : [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.05),
+                  color: colorScheme.shadow.withValues(
+                    alpha: isDark ? 0.2 : 0.05,
+                  ),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -108,7 +111,7 @@ class AppCard extends StatelessWidget {
 
     if (onTap != null) {
       return Material(
-        color: Colors.transparent,
+        color: AppColors.transparent,
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(16),
@@ -127,7 +130,7 @@ class AppCard extends StatelessWidget {
         if (leading != null) ...[leading!, const SizedBox(width: 12)],
         if (title != null)
           Expanded(
-            child: Text(
+            child: AppText(
               title!,
               style: AppTypography.titleLarge.copyWith(
                 color: colorScheme.onSurface,
@@ -154,7 +157,7 @@ class AppCard extends StatelessWidget {
 
 /// Simple stat card for dashboard KPIs
 class AppStatCard extends StatelessWidget {
-  /// Crea un [AppStatCard] para mostrar métricas e indicadores.
+  /// Crea un [AppStatCard] para mostrar mÃƒÂ©tricas e indicadores.
   const AppStatCard({
     required this.label,
     required this.value,
@@ -167,13 +170,13 @@ class AppStatCard extends StatelessWidget {
     this.isTrendPositive = true,
   });
 
-  /// Etiqueta descriptiva del dato estadístico.
+  /// Etiqueta descriptiva del dato estadÃƒÂ­stico.
   final String label;
 
-  /// Valor numérico o textual de la estadística.
+  /// Valor numÃƒÂ©rico o textual de la estadÃƒÂ­stica.
   final String value;
 
-  /// Icono representativo de la métrica.
+  /// Icono representativo de la mÃƒÂ©trica.
   final IconData? icon;
 
   /// Color del icono decorativo.
@@ -182,13 +185,13 @@ class AppStatCard extends StatelessWidget {
   /// Color del texto del valor.
   final Color? valueColor;
 
-  /// Acción al presionar la tarjeta estadística.
+  /// AcciÃƒÂ³n al presionar la tarjeta estadÃƒÂ­stica.
   final VoidCallback? onTap;
 
   /// Texto opcional que indica una tendencia (ej: "+5%").
   final String? trend;
 
-  /// Indica si la tendencia es positiva (éxito) o negativa (peligro).
+  /// Indica si la tendencia es positiva (ÃƒÂ©xito) o negativa (peligro).
   final bool isTrendPositive;
 
   @override
@@ -219,7 +222,7 @@ class AppStatCard extends StatelessWidget {
                 const SizedBox(width: 12),
               ],
               Expanded(
-                child: Text(
+                child: AppText(
                   label,
                   style: AppTypography.labelMedium,
                   maxLines: 1,
@@ -229,10 +232,10 @@ class AppStatCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Text(
+          AppText(
             value,
             style: AppTypography.moneyLarge.copyWith(
-              color: valueColor ?? AppColors.textPrimary,
+              color: valueColor ?? Theme.of(context).colorScheme.onSurface,
             ),
           ),
           if (trend != null) ...[
@@ -245,7 +248,7 @@ class AppStatCard extends StatelessWidget {
                   color: isTrendPositive ? AppColors.success : AppColors.danger,
                 ),
                 const SizedBox(width: 4),
-                Text(
+                AppText(
                   trend!,
                   style: AppTypography.labelSmall.copyWith(
                     color: isTrendPositive

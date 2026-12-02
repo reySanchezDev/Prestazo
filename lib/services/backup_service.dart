@@ -17,6 +17,8 @@ import 'package:prestamos_app/data/database/database_helper.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+part 'backup_file_operations.dart';
+
 /// Debug logging helper - only prints in debug mode
 void _log(String message) {
   if (kDebugMode) {
@@ -62,7 +64,7 @@ class BackupInfo {
 
 /// Service for backup management
 /// Servicio encargado de la gestión de respaldos (Backups).
-class BackupService {
+class BackupService with BackupFileOperations {
   // Singleton
   BackupService._();
   static const String _backupFolderName = 'backups';
@@ -79,6 +81,7 @@ class BackupService {
   }
 
   /// Get the backup directory path (Internal)
+  @override
   Future<Directory> get _backupDir async {
     final appDir = await getApplicationDocumentsDirectory();
     final backupDir = Directory(path.join(appDir.path, _backupFolderName));
@@ -93,213 +96,6 @@ class BackupService {
   Future<File> get _databaseFile async {
     final dbPath = await DatabaseHelper().getDatabasePath();
     return File(dbPath);
-  }
-
-  /// Check if a scheduled backup is due
-  Future<void> checkScheduledBackup({
-    required String frequency, // DAILY, WEEKLY, MONTHLY
-    required int retentionDays,
-    required int retries,
-    String? customName,
-  }) async {
-    if (frequency == 'NONE') return;
-
-    try {
-      final backups = await getLocalBackups();
-      if (backups.isEmpty) {
-        _log('No backups found, performing initial backup...');
-        await createBackup(customName: customName);
-        return;
-      }
-
-      final latest = backups.first;
-      final now = DateTime.now();
-      final diff = now.difference(latest.createdAt);
-
-      var shouldBackup = false;
-      switch (frequency) {
-        case 'DAILY':
-          shouldBackup = diff.inHours >= 24;
-        case 'WEEKLY':
-          shouldBackup = diff.inDays >= 7;
-        case 'MONTHLY':
-          shouldBackup = diff.inDays >= 30;
-      }
-
-      if (shouldBackup) {
-        _log('Scheduled backup due ($frequency). Last: ${latest.createdAt}');
-        await createBackup(customName: customName);
-      }
-
-      // Also cleanup old backups based on retention days
-      await _cleanupOldBackups(retentionDays);
-    } on Exception catch (e) {
-      _log('Error checking scheduled backup: $e');
-    }
-  }
-
-  /// Trigger a backup manually or by event
-  Future<BackupInfo?> createBackup({
-    String? customPath,
-    String? customName,
-    bool allowOverwrite = false,
-  }) async {
-    _log('=== BACKUP START (VACUUM INTO) ===');
-    try {
-      final dbHelper = DatabaseHelper();
-
-      // Step 1: Get database instance (Ensures it is OPEN)
-      _log('Step 1: Getting database instance...');
-      final db = await dbHelper.database;
-
-      // Step 2: Determine target path
-      _log('Step 2: Determining target path...');
-      final timestamp = DateTime.now();
-      String targetPath;
-
-      if (customPath != null) {
-        targetPath = customPath;
-        _log('Using custom path: $targetPath');
-      } else {
-        final backupDir = await _backupDir;
-        String fileName;
-        if (customName != null && customName.isNotEmpty) {
-          fileName = '${customName}_${_formatTimestamp(timestamp)}.db';
-        } else {
-          fileName = 'backup_${_formatTimestamp(timestamp)}.db';
-        }
-        targetPath = path.join(backupDir.path, fileName);
-        _log('Using internal path: $targetPath');
-      }
-
-      // Step 3: Handle existing file (VACUUM INTO fails if file exists)
-      final targetFile = File(targetPath);
-      if (targetFile.existsSync()) {
-        if (allowOverwrite || customPath == null) {
-          _log('Step 3: Target file exists, deleting for replacement...');
-          targetFile.deleteSync();
-        } else {
-          _log('ERROR: File exists and overwrite not allowed.');
-          return null;
-        }
-      }
-
-      // Step 4: Execute VACUUM INTO
-      // This creates a backup WITHOUT closing the database connection.
-      // Crucial for "Backup on Loan Creation" to avoid "Database Closed" errors in UI.
-      _log('Step 4: Executing VACUUM INTO...');
-
-      // Escape single quotes in path just in case
-      final safePath = targetPath.replaceAll("'", "''");
-      await db.execute("VACUUM INTO '$safePath'");
-
-      _log('VACUUM INTO completed successfully');
-
-      // Step 5: Verify backup
-      final backupFile = File(targetPath);
-      if (!backupFile.existsSync()) {
-        _log('ERROR: Backup file was not created!');
-        return null;
-      }
-
-      final stat = backupFile.statSync();
-      _log('Backup size: ${stat.size} bytes');
-
-      if (stat.size == 0) {
-        _log('ERROR: Backup file is empty!');
-        return null;
-      }
-
-      _log('=== BACKUP SUCCESS ===');
-      return BackupInfo(
-        fileName: path.basename(targetPath),
-        filePath: targetPath,
-        createdAt: timestamp,
-        sizeBytes: stat.size,
-      );
-    } on Exception catch (e, stackTrace) {
-      _log('=== BACKUP ERROR ===');
-      _log('Error: $e');
-      _log('Stack trace: $stackTrace');
-      return null;
-    }
-  }
-
-  /// Generate default filename for export: Prestazo_ddMMyy.db
-  String getDefaultExportName() {
-    final now = DateTime.now();
-    final dateStr =
-        '${_pad(now.day)}${_pad(now.month)}${now.year.toString().substring(2)}';
-    return 'Prestazo_$dateStr.db';
-  }
-
-  /// Get list of all local backups
-  Future<List<BackupInfo>> getLocalBackups() async {
-    try {
-      final backupDir = await _backupDir;
-      final files = await backupDir.list().toList();
-
-      final backups = <BackupInfo>[];
-      for (final entity in files) {
-        if (entity is File && entity.path.endsWith('.db')) {
-          final stat = entity.statSync();
-          final fileName = path.basename(entity.path);
-
-          // Parse timestamp from filename
-          DateTime createdAt;
-          try {
-            final timestampStr = fileName
-                .replaceAll('backup_', '')
-                .replaceAll('.db', '');
-            createdAt = _parseTimestamp(timestampStr);
-          } on Exception catch (_) {
-            createdAt = stat.modified;
-          }
-
-          backups.add(
-            BackupInfo(
-              fileName: fileName,
-              filePath: entity.path,
-              createdAt: createdAt,
-              sizeBytes: stat.size,
-            ),
-          );
-        }
-      }
-
-      // Sort by date, newest first
-      backups.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      return backups;
-    } on Exception catch (_) {
-      return [];
-    }
-  }
-
-  /// Delete a backup file
-  /// Cannot delete the most recent backup
-  Future<bool> deleteBackup(String filePath) async {
-    try {
-      final backups = await getLocalBackups();
-
-      // Don't delete if it's the only or most recent backup
-      if (backups.length <= 1) {
-        return false;
-      }
-
-      // Check if this is the most recent
-      if (backups.first.filePath == filePath) {
-        return false;
-      }
-
-      final file = File(filePath);
-      if (file.existsSync()) {
-        file.deleteSync();
-        return true;
-      }
-      return false;
-    } on Exception catch (_) {
-      return false;
-    }
   }
 
   /// Restore from a backup file
@@ -449,39 +245,4 @@ class BackupService {
     }
     return shareBackup(backups.first.filePath);
   }
-
-  /// Clean up old backups based on retention days
-  Future<void> _cleanupOldBackups(int retentionDays) async {
-    final backups = await getLocalBackups();
-    final now = DateTime.now();
-
-    for (final backup in backups) {
-      final diff = now.difference(backup.createdAt);
-      if (diff.inDays > retentionDays) {
-        _log(
-          'Deleting old backup: ${backup.fileName} (${diff.inDays} days old)',
-        );
-        await deleteBackup(backup.filePath);
-      }
-    }
-  }
-
-  /// Format timestamp for filename
-  String _formatTimestamp(DateTime dt) {
-    return '${dt.year}${_pad(dt.month)}${_pad(dt.day)}_${_pad(dt.hour)}${_pad(dt.minute)}${_pad(dt.second)}';
-  }
-
-  /// Parse timestamp from filename
-  DateTime _parseTimestamp(String str) {
-    return DateTime(
-      int.parse(str.substring(0, 4)),
-      int.parse(str.substring(4, 6)),
-      int.parse(str.substring(6, 8)),
-      int.parse(str.substring(9, 11)),
-      int.parse(str.substring(11, 13)),
-      int.parse(str.substring(13, 15)),
-    );
-  }
-
-  String _pad(int n) => n.toString().padLeft(2, '0');
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prestamos_app/core/providers/currency_provider.dart';
 import 'package:prestamos_app/core/theme/app_colors.dart';
 import 'package:prestamos_app/core/theme/app_typography.dart';
+import 'package:prestamos_app/core/widgets/widgets.dart';
 
 /// Money display widget with consistent formatting
 class MoneyDisplay extends ConsumerWidget {
@@ -17,22 +18,22 @@ class MoneyDisplay extends ConsumerWidget {
     this.currencySymbol, // default will be pulled from provider
   });
 
-  /// Cantidad numérica del monto a mostrar.
+  /// Cantidad numÃƒÂ©rica del monto a mostrar.
   final double amount;
 
-  /// Tamaño visual del texto del dinero.
+  /// TamaÃƒÂ±o visual del texto del dinero.
   final MoneyDisplaySize size;
 
-  /// Color personalizado para el texto (si es nulo, usa colores semánticos por defecto).
+  /// Color personalizado para el texto (si es nulo, usa colores semÃƒÂ¡nticos por defecto).
   final Color? color;
 
   /// Indica si se debe mostrar siempre el signo (+ o -).
   final bool showSign;
 
-  /// Indica si se debe mostrar el símbolo de la moneda.
+  /// Indica si se debe mostrar el sÃƒÂ­mbolo de la moneda.
   final bool showCurrency;
 
-  /// Símbolo de moneda personalizado (si es nulo, usa el del proveedor global).
+  /// SÃƒÂ­mbolo de moneda personalizado (si es nulo, usa el del proveedor global).
   final String? currencySymbol;
 
   @override
@@ -61,7 +62,7 @@ class MoneyDisplay extends ConsumerWidget {
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: Alignment.centerLeft,
-      child: Text(
+      child: AppText(
         displayText,
         style: _getTextStyle().copyWith(color: textColor),
       ),
@@ -103,15 +104,15 @@ class MoneyDisplay extends ConsumerWidget {
   }
 }
 
-/// Tamaños disponibles para el visualizador de dinero.
+/// TamaÃƒÂ±os disponibles para el visualizador de dinero.
 enum MoneyDisplaySize {
-  /// Tamaño pequeño.
+  /// TamaÃƒÂ±o pequeÃƒÂ±o.
   small,
 
-  /// Tamaño mediano (predeterminado).
+  /// TamaÃƒÂ±o mediano (predeterminado).
   medium,
 
-  /// Tamaño grande.
+  /// TamaÃƒÂ±o grande.
   large,
 }
 
@@ -136,10 +137,10 @@ class MoneyLabel extends StatelessWidget {
   /// Color personalizado para el monto.
   final Color? amountColor;
 
-  /// Indica si se debe mostrar en formato compacto (en una línea).
+  /// Indica si se debe mostrar en formato compacto (en una lÃƒÂ­nea).
   final bool isCompact;
 
-  /// Símbolo de moneda opcional.
+  /// SÃƒÂ­mbolo de moneda opcional.
   final String? currencySymbol;
 
   @override
@@ -148,7 +149,7 @@ class MoneyLabel extends StatelessWidget {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('$label: ', style: AppTypography.labelSmall),
+          AppText('$label: ', style: AppTypography.labelSmall),
           Flexible(
             child: MoneyDisplay(
               amount: amount,
@@ -165,7 +166,7 @@ class MoneyLabel extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(label, style: AppTypography.labelSmall),
+        AppText(label, style: AppTypography.labelSmall),
         const SizedBox(height: 4),
         MoneyDisplay(
           amount: amount,

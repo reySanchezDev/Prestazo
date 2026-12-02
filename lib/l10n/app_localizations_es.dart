@@ -638,6 +638,21 @@ class SEs extends S {
   String get paymentBreakdown => 'Desglose de Pagos';
 
   @override
+  String get reportConcept => 'Concepto';
+
+  @override
+  String get reportAmount => 'Monto';
+
+  @override
+  String get reportInterestCollected => 'Interés cobrado';
+
+  @override
+  String get reportLateFeeCollected => 'Mora cobrada';
+
+  @override
+  String get reportOtherFees => 'Otros cargos';
+
+  @override
   String get basedOn => 'Basado en';
 
   @override
@@ -1177,6 +1192,14 @@ class SEs extends S {
 
   @override
   String get confirmDelete => 'Confirmar eliminación';
+
+  @override
+  String deleteItemConfirmation(String itemName) {
+    return '¿Está seguro de eliminar \"$itemName\"?';
+  }
+
+  @override
+  String get cannotUndo => 'Esta acción no se puede deshacer.';
 
   @override
   String get deleteLoanConfirmationMsg =>
@@ -2536,6 +2559,10 @@ class SEs extends S {
       'No se puede desactivar un plan con préstamos activos';
 
   @override
+  String get cannotDeactivateCustomerWithLoans =>
+      'No se puede desactivar un cliente con préstamos activos';
+
+  @override
   String get cannotDeletePlanWithLoans =>
       'No se puede eliminar un plan con préstamos activos';
 
@@ -2607,4 +2634,509 @@ class SEs extends S {
 
   @override
   String get ofAmount => 'De';
+
+  @override
+  String workingCapitalIn(Object currency) {
+    return 'Capital de trabajo en $currency';
+  }
+
+  @override
+  String get estimatedResult => 'Resultado estimado';
+
+  @override
+  String get useAmount => 'Usar este monto';
+
+  @override
+  String get from => 'De';
+
+  @override
+  String get exchangeRate => 'Tasa de cambio';
+
+  @override
+  String get reportsMenu => 'Menú de reportes';
+
+  @override
+  String get financialConvention => 'Convención financiera';
+
+  @override
+  String get financialConventionSubtitle =>
+      'Días/mes, redondeo y fórmulas de interés';
+
+  @override
+  String get financialConventionDescription =>
+      'Esta configuración define cómo se calculan los intereses. Los préstamos existentes mantienen su política original.';
+
+  @override
+  String get dayCountConvention => 'Convención de conteo de días';
+
+  @override
+  String get selectConvention => 'Seleccione una convención';
+
+  @override
+  String get standardCommercial => '30/360 (Estándar comercial)';
+
+  @override
+  String get actualDays => 'Días exactos';
+
+  @override
+  String get cycleProportion => 'Proporción del ciclo';
+
+  @override
+  String get daysPerMonth => 'Días por mes';
+
+  @override
+  String get daysPerYear => 'Días por año';
+
+  @override
+  String get prorationRule => 'Regla de prorrateo';
+
+  @override
+  String get roundingPolicy => 'Política de redondeo';
+
+  @override
+  String get decimals => 'Decimales';
+
+  @override
+  String get roundingMode => 'Modo';
+
+  @override
+  String get halfUp => 'Medio arriba';
+
+  @override
+  String get bankersRounding => 'Bancario';
+
+  @override
+  String get truncate => 'Truncar';
+
+  @override
+  String get roundUp => 'Hacia arriba';
+
+  @override
+  String get previewCalculation => 'Vista previa del cálculo';
+
+  @override
+  String get dailyRate => 'Tasa diaria';
+
+  @override
+  String get calculatedInterest => 'Interés calculado';
+
+  @override
+  String get financialPolicySaved =>
+      'Política financiera guardada exitosamente';
+
+  @override
+  String get errorLoadingFinancialPolicy => 'Error al cargar la política';
+
+  @override
+  String get errorSavingFinancialPolicy => 'Error al guardar la política';
+
+  @override
+  String get waitingForCustomer => 'Esperando datos del cliente...';
+
+  @override
+  String get selectPaymentFrequency =>
+      'Por favor seleccione una frecuencia de pago';
+
+  @override
+  String get activeLoan => 'Préstamo activo';
+
+  @override
+  String get loanCreatedSuccessfully => 'Préstamo creado exitosamente';
+
+  @override
+  String get editableFields => 'Campos editables';
+
+  @override
+  String get loanStatus => 'Estado del préstamo';
+
+  @override
+  String get recalculateAndSave => 'Guardar y recalcular';
+
+  @override
+  String get recalculateInterest => 'Recalculará los intereses';
+
+  @override
+  String get additionalLoanNotes => 'Notas adicionales sobre el préstamo...';
+
+  @override
+  String get errorUpdatingLoan => 'Error al actualizar';
+
+  @override
+  String get endDateOptional => 'Fecha fin (opcional)';
+
+  @override
+  String get customerFullNameRequired => 'Nombre completo *';
+
+  @override
+  String get customerDniRequired => 'DNI (Cédula) *';
+
+  @override
+  String get customerPhoneRequired => 'Teléfono *';
+
+  @override
+  String get customerAddressRequired => 'Dirección / Referencia *';
+
+  @override
+  String get preferredPaymentDay => 'Día preferido de pago';
+
+  @override
+  String get doNotLendCustomer => 'Marcar cliente como \"NO PRESTAR\"';
+
+  @override
+  String get restrictionReason => 'Motivo de restricción';
+
+  @override
+  String get selectImage => 'Seleccionar imagen';
+
+  @override
+  String get currencyCalculator => 'Calculadora de divisas';
+
+  @override
+  String get errorLoadingPlans => 'Error al cargar los planes';
+
+  @override
+  String get noFrequenciesFoundMessage => 'No se encontraron frecuencias';
+
+  @override
+  String get betweenOneAndThirtyOne => 'Entre 1 y 31';
+
+  @override
+  String get betweenThreeSixtyAndThreeSixtySix => 'Entre 360 y 366';
+
+  @override
+  String get retry => 'Reintentar';
+
+  @override
+  String get backupFolderDefault => 'Carpeta por defecto (Interna)';
+
+  @override
+  String get backupDeleteWarning =>
+      'Se creará una copia de seguridad automática antes de borrar.';
+
+  @override
+  String get discoverWhatYouCanDo => 'Descubre lo que puedes hacer';
+
+  @override
+  String get searchBackupFile => 'Buscar archivo de respaldo...';
+
+  @override
+  String get restoreBackupTitle => 'Restaurar respaldo';
+
+  @override
+  String get restoreBackupConfirmation =>
+      '¿Está seguro de restaurar este respaldo?\n\nSe creará un respaldo de los datos actuales antes de restaurar.\n\nDeberá reiniciar la aplicación después de restaurar.';
+
+  @override
+  String get dataDeletedSuccessfully => 'Datos eliminados correctamente';
+
+  @override
+  String get loanActiveWarning =>
+      'Este cliente ya tiene un préstamo activo.\n\nPara permitir múltiples préstamos por cliente, habilite la opción en Configuración → Políticas del negocio.';
+
+  @override
+  String get invalidLoanAmount => 'Monto inválido';
+
+  @override
+  String loanAmountBelowPlanMinimum(Object amount) {
+    return 'El monto es inferior al mínimo permitido por el plan ($amount).';
+  }
+
+  @override
+  String loanAmountAbovePlanMaximum(Object amount) {
+    return 'El monto excede el máximo permitido por el plan ($amount).';
+  }
+
+  @override
+  String loanAmountExceedsAvailableCapital(Object amount, Object available) {
+    return 'El monto $amount sobrepasa el saldo disponible de $available';
+  }
+
+  @override
+  String get loanSummary => 'Resumen del préstamo';
+
+  @override
+  String get notAvailable => 'Sin fecha';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get endDateInformative =>
+      'Informativa - no afecta los ciclos de cobro';
+
+  @override
+  String get actual360 => 'Actual/360';
+
+  @override
+  String get actual365 => 'Actual/365';
+
+  @override
+  String get thirty365 => '30/365';
+
+  @override
+  String installmentLabel(String number) {
+    return 'Cuota: $number';
+  }
+
+  @override
+  String get endDateLabel => 'Fecha fin (opcional)';
+
+  @override
+  String get unknownError => 'Desconocido';
+
+  @override
+  String get errorPrefix => 'Error';
+
+  @override
+  String get differentCurrenciesRequired => 'Las monedas deben ser diferentes';
+
+  @override
+  String get statusCancelled => 'Cancelado';
+
+  @override
+  String get zeroAmountHint => '0';
+
+  @override
+  String get planTermHint => 'Ej: 12';
+
+  @override
+  String get loanNumberHint => 'A-000';
+
+  @override
+  String get receiptNumberHint => 'R-000';
+
+  @override
+  String get daysPerMonthHint => '30';
+
+  @override
+  String get daysPerYearHint => '360';
+
+  @override
+  String get dueToday => 'Vence el:';
+
+  @override
+  String get overdueSince => 'Vencido desde:';
+
+  @override
+  String get customerNameHint => 'Ej: Juan Pérez García';
+
+  @override
+  String get dniExample => 'Ej: 001-010100-0000A';
+
+  @override
+  String get aliasHint => 'Ej: Juanito (opcional)';
+
+  @override
+  String get phoneHint => 'Ej: 8888-8888';
+
+  @override
+  String get addressHint => 'Ej: Del mercado 2c al norte';
+
+  @override
+  String get pinCoordinates => 'PIN (Coordenadas)';
+
+  @override
+  String get pinHint => 'Ej: 12.123456, -86.123456 (opcional)';
+
+  @override
+  String get preferredPaymentDayHint => 'Ej: 15 (opcional, 1-31)';
+
+  @override
+  String get customerNotes => 'Notas';
+
+  @override
+  String get customerNotesHint => 'Observaciones sobre el cliente...';
+
+  @override
+  String get restrictionReasonHint => 'Especifique la razón...';
+
+  @override
+  String get nameRequired => 'El nombre es requerido';
+
+  @override
+  String get nameTooShort => 'El nombre es muy corto';
+
+  @override
+  String get dniRequired => 'El DNI es requerido';
+
+  @override
+  String dniFormatError(String mask) {
+    return 'El formato debe ser: $mask';
+  }
+
+  @override
+  String dniDigitAt(int position) {
+    return 'Posición $position debe ser un dígito';
+  }
+
+  @override
+  String dniLetterAt(int position) {
+    return 'Posición $position debe ser una letra';
+  }
+
+  @override
+  String dniSeparatorAt(String separator, int position) {
+    return 'Falta el separador \"$separator\" en posición $position';
+  }
+
+  @override
+  String get phoneRequired => 'El teléfono es requerido';
+
+  @override
+  String get addressRequired => 'La dirección es requerida';
+
+  @override
+  String get invalidPaymentDay => 'Día inválido (1-31)';
+
+  @override
+  String dniLength(int length) {
+    return 'El DNI debe tener $length caracteres';
+  }
+
+  @override
+  String get invalidDniFormat => 'El formato del DNI es inválido';
+
+  @override
+  String duplicateDniDetails(String dni, String name, String phone) {
+    return 'Ya existe un cliente registrado con el DNI \"$dni\":\n\n• Nombre: $name\n• Teléfono: $phone\n\nNo se puede registrar dos clientes con el mismo DNI.';
+  }
+
+  @override
+  String get loadingRate => 'Cargando tasa...';
+
+  @override
+  String get canEditRate => 'Puede editar la tasa manualmente';
+
+  @override
+  String get dayRateApplied => 'Tasa del día aplicada al préstamo';
+
+  @override
+  String get restrictedByPlan => 'Restringido por Plan';
+
+  @override
+  String baseCurrencyLabel(String symbol, String code) {
+    return 'Moneda Base: $symbol $code';
+  }
+
+  @override
+  String get disbursementDateTooOld =>
+      'La fecha de desembolso no puede ser mayor a un año de antigüedad.';
+
+  @override
+  String get endDateBeforeDisbursement =>
+      'La fecha fin no puede ser anterior a la fecha de desembolso.';
+
+  @override
+  String get paymentComplete => 'Pago Completo';
+
+  @override
+  String get paymentPartial => 'Pago Parcial';
+
+  @override
+  String get recoveryOfCapital => 'Recuperación de Capital';
+
+  @override
+  String officialRateMessage(String rate) {
+    return 'Tasa oficial: $rate. La diferencia se registrará como utilidad cambiaria.';
+  }
+
+  @override
+  String collectFromCustomer(String amount) {
+    return 'Cobrar al Cliente: $amount';
+  }
+
+  @override
+  String get saveActionProgress => 'Guardando...';
+
+  @override
+  String profitOrLossCount(int count) {
+    return '$count préstamos con diferencial';
+  }
+
+  @override
+  String get deletePaymentsTitle => '¿Borrar solo PAGOS?';
+
+  @override
+  String get deletePaymentsDescription =>
+      'Se eliminarán todos los registros de pagos. Los préstamos volverán a estado pendiente si corresponde.';
+
+  @override
+  String get deleteLoansTitle => '¿Borrar PRÉSTAMOS?';
+
+  @override
+  String get deleteLoansDescription =>
+      'Se eliminarán todos los préstamos y sus pagos asociados. Los clientes se mantendrán.';
+
+  @override
+  String get deleteCustomersTitle => '¿Borrar CLIENTES?';
+
+  @override
+  String get deleteCustomersDescription =>
+      'Se eliminarán los clientes seleccionados. (Esta opción borrará todo si no hay préstamos activos)';
+
+  @override
+  String get automaticBackupWarning =>
+      '⚠️ Se creará una copia de seguridad automática antes de borrar.';
+
+  @override
+  String get backupCreationFailedAbort =>
+      'No se pudo crear el respaldo de seguridad. Abortando.';
+
+  @override
+  String get selectBackupFolder => 'Seleccionar carpeta para respaldos';
+
+  @override
+  String get systemLanguage => 'Sistema';
+
+  @override
+  String get spanishLanguage => 'Español';
+
+  @override
+  String get englishLanguage => 'English';
+
+  @override
+  String get daysUnit => 'días';
+
+  @override
+  String get appErrorTitle => 'Error de Aplicación';
+
+  @override
+  String get conversionErrorMessage =>
+      'No hay una tasa de cambio para hoy. Los valores pueden ser inexactos.';
+
+  @override
+  String get currentRateShort => 'Tasa Actual';
+
+  @override
+  String get balanceLabel => 'Saldo';
+
+  @override
+  String get notAvailableValue => 'N/D';
+
+  @override
+  String get maxRate => 'Máximo 100%';
+
+  @override
+  String get exampleInterestRate => 'Ej: 10';
+
+  @override
+  String get noActiveLoansExchangeRate =>
+      'Los préstamos activos no tienen tasas de cambio aplicadas';
+
+  @override
+  String recoverLoanDescription(String symbol, String amount) {
+    return 'Esta opci\\u00f3n cerrar\\u00e1 el pr\\u00e9stamo pagando solo el capital pendiente ($symbol $amount).';
+  }
+
+  @override
+  String get select => 'Seleccionar';
+
+  @override
+  String get notProvided => 'No registrado';
+
+  @override
+  String get valueAtDisbursement => 'Valor al Desembolso';
+
+  @override
+  String get valueAtCurrent => 'Valor Actual';
 }

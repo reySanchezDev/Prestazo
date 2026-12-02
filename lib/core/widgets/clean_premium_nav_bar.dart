@@ -1,12 +1,16 @@
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
 
-/// Barra de navegación premium refinada.
+import 'package:flutter/material.dart';
+import 'package:prestamos_app/core/widgets/widgets.dart';
+
+part 'clean_premium_nav_bar_support.dart';
+
+/// Barra de navegaciÃƒÂ³n premium refinada.
 ///
 /// Basada en la estructura estable pero con efectos visuales premium:
 /// - Animaciones de lift y bounce en iconos.
 /// - Efecto de onda (pulse) doble.
-/// - Diseño Nocturne Emerald.
+/// - DiseÃƒÂ±o Nocturne Emerald.
 class CleanPremiumNavBar extends StatefulWidget {
   /// Crea una instancia de [CleanPremiumNavBar].
   const CleanPremiumNavBar({
@@ -16,7 +20,7 @@ class CleanPremiumNavBar extends StatefulWidget {
     super.key,
   });
 
-  /// Índice del elemento actualmente seleccionado.
+  /// ÃƒÂndice del elemento actualmente seleccionado.
   final int currentIndex;
 
   /// Lista de elementos a mostrar en la barra.
@@ -31,7 +35,7 @@ class CleanPremiumNavBar extends StatefulWidget {
 
 class _CleanPremiumNavBarState extends State<CleanPremiumNavBar>
     with TickerProviderStateMixin {
-  // Controladores para la animación de selección (bounce/lift)
+  // Controladores para la animaciÃƒÂ³n de selecciÃƒÂ³n (bounce/lift)
   late List<AnimationController> _iconControllers;
 
   // Controladores para el efecto de onda (pulse)
@@ -62,7 +66,7 @@ class _CleanPremiumNavBarState extends State<CleanPremiumNavBar>
 
     _setupPulseAnimations();
 
-    // Iniciar animación del ícono actual al arranque
+    // Iniciar animaciÃƒÂ³n del ÃƒÂ­cono actual al arranque
     if (widget.currentIndex < _iconControllers.length) {
       _iconControllers[widget.currentIndex].forward();
     }
@@ -134,9 +138,7 @@ class _CleanPremiumNavBarState extends State<CleanPremiumNavBar>
         color: colorScheme.surface,
         boxShadow: [
           BoxShadow(
-            color: isDark
-                ? Colors.black.withValues(alpha: 0.4)
-                : Colors.black.withValues(alpha: 0.08),
+            color: colorScheme.shadow.withValues(alpha: isDark ? 0.4 : 0.08),
             blurRadius: 12,
             offset: const Offset(0, -4),
           ),
@@ -225,7 +227,7 @@ class _CleanPremiumNavBarState extends State<CleanPremiumNavBar>
               ),
             ),
             const SizedBox(height: 4),
-            Text(
+            AppText(
               item.label,
               style: TextStyle(
                 fontSize: 11,
@@ -240,64 +242,4 @@ class _CleanPremiumNavBarState extends State<CleanPremiumNavBar>
       },
     );
   }
-}
-
-class _PulsePainter extends CustomPainter {
-  _PulsePainter({
-    required this.center,
-    required this.radius1,
-    required this.opacity1,
-    required this.radius2,
-    required this.opacity2,
-    required this.primaryColor,
-    required this.accentColor,
-  });
-
-  final Offset center;
-  final double radius1;
-  final double opacity1;
-  final double radius2;
-  final double opacity2;
-  final Color primaryColor;
-  final Color accentColor;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (opacity1 > 0) {
-      canvas.drawCircle(
-        center,
-        radius1,
-        Paint()..color = primaryColor.withValues(alpha: opacity1),
-      );
-    }
-    if (opacity2 > 0) {
-      canvas.drawCircle(
-        center,
-        radius2,
-        Paint()..color = accentColor.withValues(alpha: opacity2),
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _PulsePainter oldDelegate) => true;
-}
-
-/// Modelo para los items de navegación.
-class CleanNavItem {
-  /// Crea un item.
-  const CleanNavItem({
-    required this.icon,
-    required this.activeIcon,
-    required this.label,
-  });
-
-  /// Icono en estado inactivo.
-  final IconData icon;
-
-  /// Icono en estado activo.
-  final IconData activeIcon;
-
-  /// Etiqueta de texto del item.
-  final String label;
 }

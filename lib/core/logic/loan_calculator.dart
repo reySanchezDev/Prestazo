@@ -84,7 +84,8 @@ class LoanCalculator {
   static DateTime calculateEndDate(DateTime disbursementDate, int termDays) {
     if (termDays <= 0) return disbursementDate;
     // Use simple day addition to avoid DST hour shifts issues with Duration
-    return DateTime(
+    final constructor = disbursementDate.isUtc ? DateTime.utc : DateTime.new;
+    return constructor(
       disbursementDate.year,
       disbursementDate.month,
       disbursementDate.day + (termDays - 1),
