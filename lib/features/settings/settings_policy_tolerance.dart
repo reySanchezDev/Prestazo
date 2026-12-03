@@ -2,7 +2,7 @@ part of 'settings_screen.dart';
 
 extension _SettingsPolicyTolerancePart on _SettingsScreenState {
   List<Widget> _settingsPolicyTolerance() => [
-    // DÃƒÆ’Ã‚Â­as de tolerancia con +/- buttons
+    // Días de tolerancia con +/- buttons
     Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Column(

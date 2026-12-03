@@ -93,7 +93,7 @@ extension _ArcSidebarMenu on ArcSideBarState {
   }
 }
 
-/// Elemento de menÃº para la barra lateral Arc.
+/// Elemento de menú para la barra lateral Arc.
 class ArcSideBarItem {
   /// Crea un elemento para la barra lateral.
   const ArcSideBarItem({
@@ -106,10 +106,10 @@ class ArcSideBarItem {
   /// Icono representativo del elemento.
   final IconData icon;
 
-  /// TÃ­tulo del elemento de menÃº.
+  /// Título del elemento de menú.
   final String title;
 
-  /// SubtÃ­tulo opcional informativo.
+  /// Subtítulo opcional informativo.
   final String? subtitle;
 
   /// Callback que se ejecuta al presionar este elemento.

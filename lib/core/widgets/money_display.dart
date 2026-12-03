@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prestamos_app/core/providers/currency_provider.dart';
 import 'package:prestamos_app/core/theme/app_colors.dart';
 import 'package:prestamos_app/core/theme/app_typography.dart';
+import 'package:prestamos_app/core/utils/currency_utils.dart';
 import 'package:prestamos_app/core/widgets/widgets.dart';
 
 /// Money display widget with consistent formatting
@@ -18,22 +19,22 @@ class MoneyDisplay extends ConsumerWidget {
     this.currencySymbol, // default will be pulled from provider
   });
 
-  /// Cantidad numÃƒÂ©rica del monto a mostrar.
+  /// Cantidad numérica del monto a mostrar.
   final double amount;
 
-  /// TamaÃƒÂ±o visual del texto del dinero.
+  /// Tamaño visual del texto del dinero.
   final MoneyDisplaySize size;
 
-  /// Color personalizado para el texto (si es nulo, usa colores semÃƒÂ¡nticos por defecto).
+  /// Color personalizado para el texto (si es nulo, usa colores semánticos por defecto).
   final Color? color;
 
   /// Indica si se debe mostrar siempre el signo (+ o -).
   final bool showSign;
 
-  /// Indica si se debe mostrar el sÃƒÂ­mbolo de la moneda.
+  /// Indica si se debe mostrar el símbolo de la moneda.
   final bool showCurrency;
 
-  /// SÃƒÂ­mbolo de moneda personalizado (si es nulo, usa el del proveedor global).
+  /// Símbolo de moneda personalizado (si es nulo, usa el del proveedor global).
   final String? currencySymbol;
 
   @override
@@ -43,7 +44,10 @@ class MoneyDisplay extends ConsumerWidget {
         currencySymbol ?? ref.watch(currencyProvider).symbol;
 
     // Nicaraguan format: comma for thousands, dot for decimals
-    final formattedAmount = _formatNicaraguan(amount.abs());
+    final formattedAmount = CurrencyUtils.formatAmount(
+      amount,
+      currencyCode: effectiveSymbol ?? CurrencyUtils.defaultDisplaySymbol,
+    );
 
     var displayText = '';
     if (showSign && amount != 0) {
@@ -82,37 +86,17 @@ class MoneyDisplay extends ConsumerWidget {
       MoneyDisplaySize.large => AppTypography.moneyLarge,
     };
   }
-
-  /// Format number with Nicaraguan style: comma for thousands, dot for decimals
-  String _formatNicaraguan(double value) {
-    // Format with 2 decimal places
-    final parts = value.toStringAsFixed(2).split('.');
-    final integerPart = parts[0];
-    final decimalPart = parts[1];
-
-    // Add comma separators for thousands
-    final buffer = StringBuffer();
-    final digits = integerPart.split('').reversed.toList();
-    for (var i = 0; i < digits.length; i++) {
-      if (i > 0 && i % 3 == 0) {
-        buffer.write(',');
-      }
-      buffer.write(digits[i]);
-    }
-
-    return '${buffer.toString().split('').reversed.join()}.$decimalPart';
-  }
 }
 
-/// TamaÃƒÂ±os disponibles para el visualizador de dinero.
+/// Tamaños disponibles para el visualizador de dinero.
 enum MoneyDisplaySize {
-  /// TamaÃƒÂ±o pequeÃƒÂ±o.
+  /// Tamaño pequeño.
   small,
 
-  /// TamaÃƒÂ±o mediano (predeterminado).
+  /// Tamaño mediano (predeterminado).
   medium,
 
-  /// TamaÃƒÂ±o grande.
+  /// Tamaño grande.
   large,
 }
 
@@ -137,10 +121,10 @@ class MoneyLabel extends StatelessWidget {
   /// Color personalizado para el monto.
   final Color? amountColor;
 
-  /// Indica si se debe mostrar en formato compacto (en una lÃƒÂ­nea).
+  /// Indica si se debe mostrar en formato compacto (en una línea).
   final bool isCompact;
 
-  /// SÃƒÂ­mbolo de moneda opcional.
+  /// Símbolo de moneda opcional.
   final String? currencySymbol;
 
   @override

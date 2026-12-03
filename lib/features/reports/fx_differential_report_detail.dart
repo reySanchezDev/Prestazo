@@ -86,7 +86,7 @@ extension _FxDifferentialReportDetail on _FxDifferentialReportScreenState {
               children: [
                 Expanded(
                   child: AppText(
-                    '$paySymbol ${_formatMoney(amountPayment)} Ãƒâ€” $rate = $loanSymbol ${_formatMoney(amountLoan)}',
+                    '$paySymbol ${_formatMoney(amountPayment)} × $rate = $loanSymbol ${_formatMoney(amountLoan)}',
                     style: AppTypography.bodySmall.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),

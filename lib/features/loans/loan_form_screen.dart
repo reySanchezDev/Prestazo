@@ -32,7 +32,7 @@ part 'loan_form_submission.dart';
 part 'loan_form_submission_errors.dart';
 part 'loan_form_summary.dart';
 
-/// Pantalla de formulario de prÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â©stamo para crear nuevos prÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â©stamos con Riverpod.
+/// Pantalla de formulario de préstamo para crear nuevos préstamos con Riverpod.
 class LoanFormScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [LoanFormScreen].
   const LoanFormScreen({required this.customerId, super.key});

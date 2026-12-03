@@ -234,7 +234,7 @@ class _PlanFormScreenState extends ConsumerState<PlanFormScreen> {
         decoration: InputDecoration(
           labelText: S
               .of(context)
-              .loanCurrencyLabel, // "Moneda del PrÃƒÂ©stamo"
+              .loanCurrencyLabel, // "Moneda del Préstamo"
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 12,
             vertical: 8,

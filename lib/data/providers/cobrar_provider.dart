@@ -6,10 +6,10 @@ part 'cobrar_notifier_queries.dart';
 
 /// Model for customer due data in "A Cobrar" screen
 enum CobrarFilter {
-  /// PrÃƒÂ©stamos prÃƒÂ³ximos a cobrar (segÃƒÂºn collectionPlanDays).
+  /// Préstamos próximos a cobrar (según collectionPlanDays).
   upcoming,
 
-  /// Todos los prÃƒÂ©stamos atrasados.
+  /// Todos los préstamos atrasados.
   overdue,
 }
 
@@ -25,22 +25,22 @@ class CobrarState {
     this.searchQuery = '',
   });
 
-  /// Lista completa de clientes con deudas segÃƒÂºn el filtro.
+  /// Lista completa de clientes con deudas según el filtro.
   final List<CustomerDueInfo> customers;
 
-  /// Lista filtrada por la bÃƒÂºsqueda del usuario.
+  /// Lista filtrada por la búsqueda del usuario.
   final List<CustomerDueInfo> filteredCustomers;
 
-  /// Indica si los datos se estÃƒÂ¡n cargando.
+  /// Indica si los datos se están cargando.
   final bool isLoading;
 
-  /// Mensaje de error si la carga fallÃƒÂ³.
+  /// Mensaje de error si la carga falló.
   final String? error;
 
   /// Filtro actualmente activo.
   final CobrarFilter activeFilter;
 
-  /// Texto de bÃƒÂºsqueda actual.
+  /// Texto de búsqueda actual.
   final String searchQuery;
 
   /// Crea una copia de este estado con los campos proporcionados actualizados.

@@ -85,17 +85,17 @@ extension _PaymentFormStandard on _PaymentFormScreenState {
             // Show converted values for clarity is implicit in the breakdown below
             if (_toOverdueInterest > 0)
               AppText(
-                'ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ ${S.of(context).toOverdueInterest}: $paymentSymbol '
+                '• ${S.of(context).toOverdueInterest}: $paymentSymbol '
                 '${_formatMoney(_toOverdueInterest)}',
               ),
             if (_toCurrentInterest > 0)
               AppText(
-                'ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ ${S.of(context).toCurrentInterest}: $paymentSymbol '
+                '• ${S.of(context).toCurrentInterest}: $paymentSymbol '
                 '${_formatMoney(_toCurrentInterest)}',
               ),
             if (_toPrincipal > 0)
               AppText(
-                'ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ ${S.of(context).toPrincipal}: $paymentSymbol '
+                '• ${S.of(context).toPrincipal}: $paymentSymbol '
                 '${_formatMoney(_toPrincipal)}',
               ),
           ],

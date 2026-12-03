@@ -43,5 +43,5 @@ mixin _PdfPaymentReceipts on PdfGeneratorServiceBase {
     );
   }
 
-  /// Genera un recibo de desembolso y lo envÃ­a a la cola de impresiÃ³n.
+  /// Genera un recibo de desembolso y lo envía a la cola de impresión.
 }

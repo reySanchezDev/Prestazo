@@ -43,7 +43,7 @@ class PaymentFormScreen extends ConsumerStatefulWidget {
   /// Identificador opcional del cliente.
   final String? customerId;
 
-  /// Identificador opcional del prÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â©stamo.
+  /// Identificador opcional del préstamo.
   final String? loanId;
 
   @override

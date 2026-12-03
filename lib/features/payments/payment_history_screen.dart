@@ -129,7 +129,7 @@ class _PaymentCard extends StatelessWidget {
                     ),
                     if (paymentDate != null)
                       AppText(
-                        '${_formatDate(context, paymentDate)} â€¢ ${S.of(context).receiptNumber}${payment['receipt_number'] ?? '---'}',
+                        '${_formatDate(context, paymentDate)} • ${S.of(context).receiptNumber}${payment['receipt_number'] ?? '---'}',
                         style: AppTypography.bodySmall,
                       ),
                   ],

@@ -12,12 +12,12 @@ import 'package:uuid/uuid.dart';
 part 'customer_form_view.dart';
 part 'customer_form_actions.dart';
 
-/// Pantalla de formulario de cliente para creaciÃƒÂ³n y ediciÃƒÂ³n con integraciÃƒÂ³n de Riverpod.
+/// Pantalla de formulario de cliente para creación y edición con integración de Riverpod.
 class CustomerFormScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [CustomerFormScreen].
   const CustomerFormScreen({super.key, this.customerId});
 
-  /// Identificador opcional del cliente para el modo ediciÃƒÂ³n.
+  /// Identificador opcional del cliente para el modo edición.
   final String? customerId;
 
   @override

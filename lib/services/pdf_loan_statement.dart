@@ -108,5 +108,5 @@ mixin _PdfLoanStatement on PdfGeneratorServiceBase {
     return pdf.save();
   }
 
-  /// Genera un recibo de pago y lo envÃ­a a la cola de impresiÃ³n.
+  /// Genera un recibo de pago y lo envía a la cola de impresión.
 }

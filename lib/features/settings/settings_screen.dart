@@ -51,7 +51,7 @@ part 'settings_export.dart';
 part 'settings_backup_execute.dart';
 part 'settings_file_exists.dart';
 
-/// Pantalla de ajustes para la configuraciÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³n de la aplicaciÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³n.
+/// Pantalla de ajustes para la configuración de la aplicación.
 class SettingsScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [SettingsScreen].
   const SettingsScreen({super.key});

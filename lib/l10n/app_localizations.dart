@@ -2794,7 +2794,7 @@ abstract class S {
   /// No description provided for @aboutTitle.
   ///
   /// In es, this message translates to:
-  /// **'Acerca de Prestazo'**
+  /// **'Acerca de'**
   String get aboutTitle;
 
   /// No description provided for @aboutVersion.
@@ -2814,6 +2814,126 @@ abstract class S {
   /// In es, this message translates to:
   /// **'Prestazo es una aplicación diseñada para simplificar la gestión de tus préstamos personales. Con Prestazo, puedes mantener un control total sobre tus clientes, créditos y cobros, todo desde la palma de tu mano.'**
   String get aboutDescription;
+
+  /// No description provided for @aboutPresentationDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Conocé al creador de Prestazo, su experiencia como desarrollador y los proyectos que forman parte de su trabajo.'**
+  String get aboutPresentationDescription;
+
+  /// No description provided for @aboutPresentationSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Conocé al creador de Prestazo'**
+  String get aboutPresentationSubtitle;
+
+  /// No description provided for @aboutAuthorName.
+  ///
+  /// In es, this message translates to:
+  /// **'Reynaldo Sánchez'**
+  String get aboutAuthorName;
+
+  /// No description provided for @aboutAuthorRole.
+  ///
+  /// In es, this message translates to:
+  /// **'CREADOR DE PRESTAZO'**
+  String get aboutAuthorRole;
+
+  /// No description provided for @aboutAuthorProfession.
+  ///
+  /// In es, this message translates to:
+  /// **'Desarrollador Full Stack'**
+  String get aboutAuthorProfession;
+
+  /// No description provided for @aboutAuthorBio.
+  ///
+  /// In es, this message translates to:
+  /// **'Desarrollador de software enfocado en construir aplicaciones y sistemas empresariales que resuelven necesidades reales, con atención a la seguridad, la calidad y la experiencia de uso.'**
+  String get aboutAuthorBio;
+
+  /// No description provided for @aboutCompanyBio.
+  ///
+  /// In es, this message translates to:
+  /// **'Cofundador de Quantix Software, empresa dedicada al desarrollo de productos propios y soluciones tecnológicas para empresas.'**
+  String get aboutCompanyBio;
+
+  /// No description provided for @aboutConnectTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'CONECTÁ CONMIGO'**
+  String get aboutConnectTitle;
+
+  /// No description provided for @aboutPortfolioTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Portafolio profesional'**
+  String get aboutPortfolioTitle;
+
+  /// No description provided for @aboutPortfolioSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Proyectos y experiencia'**
+  String get aboutPortfolioSubtitle;
+
+  /// No description provided for @aboutLinkedInTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'LinkedIn'**
+  String get aboutLinkedInTitle;
+
+  /// No description provided for @aboutLinkedInSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Trayectoria profesional'**
+  String get aboutLinkedInSubtitle;
+
+  /// No description provided for @aboutGithubTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'GitHub'**
+  String get aboutGithubTitle;
+
+  /// No description provided for @aboutGithubSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Desarrollo y repositorios'**
+  String get aboutGithubSubtitle;
+
+  /// No description provided for @aboutQuantixTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Quantix Software'**
+  String get aboutQuantixTitle;
+
+  /// No description provided for @aboutQuantixSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sitio oficial de la empresa'**
+  String get aboutQuantixSubtitle;
+
+  /// No description provided for @aboutQuantixBlogTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Blog de Quantix'**
+  String get aboutQuantixBlogTitle;
+
+  /// No description provided for @aboutQuantixBlogSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ideas, productos y tecnología'**
+  String get aboutQuantixBlogSubtitle;
+
+  /// No description provided for @aboutDesignedBy.
+  ///
+  /// In es, this message translates to:
+  /// **'Diseñado y desarrollado por Reynaldo Sánchez'**
+  String get aboutDesignedBy;
+
+  /// No description provided for @aboutLinkOpenError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir el enlace.'**
+  String get aboutLinkOpenError;
 
   /// No description provided for @featureCustomers.
   ///

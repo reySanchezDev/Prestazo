@@ -164,7 +164,7 @@ mixin _DatabaseLifecycle on DatabaseHelperBase {
     });
   }
 
-  /// Verifica si existe al menos un prÃ©stamo activo o en mora en el sistema.
+  /// Verifica si existe al menos un préstamo activo o en mora en el sistema.
   Future<bool> hasActiveLoans() async {
     final db = await database;
     final count = Sqflite.firstIntValue(

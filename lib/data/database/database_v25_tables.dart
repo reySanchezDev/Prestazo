@@ -27,7 +27,7 @@ mixin _DatabaseV25Tables on DatabaseHelperBase {
       "INSERT OR IGNORE INTO currencies VALUES ('USD', 2, '\$', 'currency_usd', 1, '$now', '$now')",
     );
     await db.execute(
-      "INSERT OR IGNORE INTO currencies VALUES ('EUR', 2, 'â‚¬', 'currency_eur', 1, '$now', '$now')",
+      "INSERT OR IGNORE INTO currencies VALUES ('EUR', 2, '€', 'currency_eur', 1, '$now', '$now')",
     );
     debugPrint('V25: Currencies table ready');
 

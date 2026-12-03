@@ -109,7 +109,7 @@ extension _LoanFormRateFields on _LoanFormScreenState {
                         )
                       else
                         AppText(
-                          'Tasa del dÃ­a aplicada al prÃ©stamo',
+                          'Tasa del día aplicada al préstamo',
                           style: AppTypography.bodySmall.copyWith(
                             color: Theme.of(
                               context,

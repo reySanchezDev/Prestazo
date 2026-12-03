@@ -57,4 +57,21 @@ class CurrencyUtils {
     };
     return precisions[currencyCode.toUpperCase()] ?? 2;
   }
+
+  /// Formatea un monto con separadores de miles y precisión de la moneda.
+  ///
+  /// La aplicación utiliza coma para miles y punto para decimales en sus
+  /// vistas operativas. La regla vive aquí para evitar formatos divergentes.
+  static String formatAmount(double amount, {required String currencyCode}) {
+    final precision = getCurrencyPrecision(currencyCode);
+    final absolute = amount.abs().toStringAsFixed(precision);
+    final parts = absolute.split('.');
+    final digits = parts.first;
+    final grouped = digits.replaceAllMapped(
+      RegExp(r'(\d)(?=(\d{3})+$)'),
+      (match) => '${match[1]},',
+    );
+    final formatted = precision == 0 ? grouped : '$grouped.${parts[1]}';
+    return amount < 0 ? '-$formatted' : formatted;
+  }
 }

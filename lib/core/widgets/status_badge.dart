@@ -131,7 +131,7 @@ class StatusDot extends StatelessWidget {
   /// Identificador del estado para determinar el color.
   final String status;
 
-  /// TamaÃƒÂ±o (diÃƒÂ¡metro) del punto en pÃƒÂ­xeles.
+  /// Tamaño (diámetro) del punto en píxeles.
   final double size;
 
   @override

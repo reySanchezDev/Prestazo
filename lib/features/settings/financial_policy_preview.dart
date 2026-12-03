@@ -34,7 +34,7 @@ extension _FinancialPolicyPreview on _FinancialPolicyScreenState {
             const Divider(height: 24),
             AppText(
               '${l10n.capital}: $currencySymbol '
-              '${_previewPrincipal.toStringAsFixed(2)}',
+              '${CurrencyUtils.formatAmount(_previewPrincipal, currencyCode: currencySymbol)}',
               style: TextStyle(color: theme.colorScheme.onPrimaryContainer),
             ),
             AppText(
@@ -53,7 +53,7 @@ extension _FinancialPolicyPreview on _FinancialPolicyScreenState {
             const SizedBox(height: 8),
             AppText(
               '${l10n.calculatedInterest}: $currencySymbol '
-              '${_previewInterest.toStringAsFixed(_roundingDecimals)}',
+              '${CurrencyUtils.formatAmount(_previewInterest, currencyCode: currencySymbol)}',
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: theme.colorScheme.onPrimaryContainer,
                 fontWeight: FontWeight.bold,

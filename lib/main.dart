@@ -34,7 +34,7 @@ void main() async {
   runApp(const ProviderScope(child: PrestamosApp()));
 }
 
-/// Widget principal de la aplicaciÃƒÂ³n con soporte para tema dinÃƒÂ¡mico y localizaciÃƒÂ³n.
+/// Widget principal de la aplicación con soporte para tema dinámico y localización.
 class PrestamosApp extends ConsumerWidget {
   /// Crea una instancia de [PrestamosApp].
   const PrestamosApp({super.key});

@@ -22,7 +22,7 @@ extension _SettingsAbout on _SettingsScreenState {
                     showAppInfoDialog(
                       context,
                       title: S.of(context).aboutTitle,
-                      info: S.of(context).aboutDescription,
+                      info: S.of(context).aboutPresentationDescription,
                     );
                   },
                   borderRadius: BorderRadius.circular(12),
@@ -41,7 +41,7 @@ extension _SettingsAbout on _SettingsScreenState {
           const Divider(height: 1),
           ListTile(
             title: AppText(S.of(context).appName),
-            subtitle: AppText(S.of(context).discoverWhatYouCanDo),
+            subtitle: AppText(S.of(context).aboutPresentationSubtitle),
             leading: const Icon(Icons.info_outline),
             onTap: () => context.push('/settings/about'),
           ),

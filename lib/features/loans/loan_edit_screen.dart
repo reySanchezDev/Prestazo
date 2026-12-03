@@ -15,13 +15,13 @@ part 'loan_edit_cards.dart';
 part 'loan_edit_fields.dart';
 part 'loan_edit_widgets.dart';
 
-/// Pantalla para editar un prÃƒÂ©stamo existente.
+/// Pantalla para editar un préstamo existente.
 /// Nota: Permite editar Capital, Fecha, Tasa, Notas.
 class LoanEditScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [LoanEditScreen].
   const LoanEditScreen({required this.loanId, super.key});
 
-  /// Identificador ÃƒÂºnico del prÃƒÂ©stamo a editar.
+  /// Identificador único del préstamo a editar.
   final String loanId;
 
   @override

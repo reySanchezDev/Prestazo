@@ -130,7 +130,7 @@ mixin PaymentRepositoryRecovery {
         await txn.rawUpdate(
           'UPDATE customers SET is_restricted = 1, restriction_reason = ?, updated_at = ? WHERE customer_id = ?',
           [
-            restrictionReason ?? 'Restringido por recuperaciÃ³n de capital',
+            restrictionReason ?? 'Restringido por recuperación de capital',
             DateTime.now().toIso8601String(),
             payment.customerId,
           ],

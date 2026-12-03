@@ -63,7 +63,7 @@ extension _LoanFormCustomerFields on _LoanFormScreenState {
     // Formula: Principal * (MonthlyRate / 100 / daysPerMonth * Interval)
     final policy = ref.watch(activePolicyProvider).value;
     final daysPerMonth =
-        policy?.daysPerMonth ?? 30; // Prioriza polÃ­tica, cae a 30
+        policy?.daysPerMonth ?? 30; // Prioriza política, cae a 30
     final dailyInterest = principal * (rate / 100) / daysPerMonth;
     final periodInterest = dailyInterest * _selectedFrequency!.daysInterval;
 

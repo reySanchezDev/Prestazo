@@ -11,8 +11,8 @@ part 'financial_policy_preview.dart';
 part 'financial_policy_view.dart';
 
 /// Screen for configuring Business Financial Policy (Day Count Convention)
-/// Location: Ajustes ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ PolÃƒÆ’Ã‚Â­ticas del Negocio ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ ConvenciÃƒÆ’Ã‚Â³n Financiera
-/// Pantalla para configurar la polÃƒÆ’Ã‚Â­tica financiera del negocio (convenciÃƒÆ’Ã‚Â³n de conteo de dÃƒÆ’Ã‚Â­as).
+/// Location: Ajustes → Políticas del Negocio → Convención Financiera
+/// Pantalla para configurar la política financiera del negocio (convención de conteo de días).
 class FinancialPolicyScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [FinancialPolicyScreen].
   const FinancialPolicyScreen({super.key});

@@ -177,7 +177,7 @@ extension _ReportsRealized on _ReportsScreenState {
                   Row(
                     children: [
                       AppText(
-                        '${date.day}/${date.month}/${date.year} Ã¢â‚¬Â¢ ${S.of(context).receiptNumber}${payment['receipt_number']?.toString() ?? '---'}',
+                        '${date.day}/${date.month}/${date.year} • ${S.of(context).receiptNumber}${payment['receipt_number']?.toString() ?? '---'}',
                         style: AppTypography.labelSmall,
                       ),
                       const SizedBox(width: 8),
@@ -215,7 +215,7 @@ extension _ReportsRealized on _ReportsScreenState {
                 ),
                 if (interestPaid > 0)
                   AppText(
-                    '${S.of(context).interest}: $symbol ${interestPaid.toStringAsFixed(2)}',
+                    '${S.of(context).interest}: $symbol ${CurrencyUtils.formatAmount(interestPaid, currencyCode: loanCurrencyCode)}',
                     style: AppTypography.labelSmall.copyWith(
                       color: Theme.of(context).brightness == Brightness.dark
                           ? AppColors.successDark

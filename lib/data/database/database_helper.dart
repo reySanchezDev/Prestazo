@@ -195,7 +195,7 @@ class DatabaseHelper extends DatabaseHelperBase
 abstract class DatabaseHelperBase with _DatabaseContracts {
   DatabaseHelperBase._internal();
 
-  /// Constructor de factorÃƒÂ­a para el patrÃƒÂ³n Singleton.
+  /// Constructor de factoría para el patrón Singleton.
 
   static Database? _database;
 

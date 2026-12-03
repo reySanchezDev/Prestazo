@@ -11,7 +11,7 @@ import 'package:prestamos_app/data/providers/customer_category_provider.dart';
 
 part 'customer_categories_dialog.dart';
 
-/// Pantalla para gestionar las categorÃƒÂ­as de los clientes (operaciones CRUD).
+/// Pantalla para gestionar las categorías de los clientes (operaciones CRUD).
 class CustomerCategoriesScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [CustomerCategoriesScreen].
   const CustomerCategoriesScreen({super.key});

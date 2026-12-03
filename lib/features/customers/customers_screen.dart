@@ -12,7 +12,7 @@ import 'package:sealed_currencies/sealed_currencies.dart';
 
 part 'customers_screen_items.dart';
 
-/// Pantalla de lista de clientes con integraciÃ³n de Riverpod.
+/// Pantalla de lista de clientes con integración de Riverpod.
 class CustomersScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [CustomersScreen].
   const CustomersScreen({super.key});

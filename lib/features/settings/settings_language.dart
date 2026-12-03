@@ -13,7 +13,7 @@ extension _SettingsLanguage on _SettingsScreenState {
       l10n.spanishLanguage,
       l10n.englishLanguage,
     ];
-    final flags = ['Ã°Å¸â€œÂ±', 'Ã°Å¸â€¡ÂªÃ°Å¸â€¡Â¸', 'Ã°Å¸â€¡ÂºÃ°Å¸â€¡Â¸'];
+    final flags = ['📱', '🇪🇸', '🇺🇸'];
 
     return LayoutBuilder(
       builder: (context, constraints) {

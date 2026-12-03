@@ -211,14 +211,14 @@ extension _LoanFormPlanFields on _LoanFormScreenState {
             label: S.of(context).capital,
             value:
                 '${CurrencyUtils.getCurrencySymbol(_selectedCurrencyCode)} '
-                '${principal.toStringAsFixed(2)}',
+                '${CurrencyUtils.formatAmount(principal, currencyCode: _selectedCurrencyCode)}',
           ),
           _SummaryRow(label: S.of(context).monthlyRate, value: '$rate%'),
           _SummaryRow(
             label: S.of(context).monthlyInterest,
             value:
                 '${CurrencyUtils.getCurrencySymbol(_selectedCurrencyCode)} '
-                '${(principal * rate / 100).toStringAsFixed(2)}',
+                '${CurrencyUtils.formatAmount(principal * rate / 100, currencyCode: _selectedCurrencyCode)}',
           ),
         ],
       ),

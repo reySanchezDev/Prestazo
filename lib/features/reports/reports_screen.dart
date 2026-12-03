@@ -21,7 +21,7 @@ class ReportsScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [ReportsScreen].
   const ReportsScreen({super.key, this.initialTab = 0});
 
-  /// PestaÃƒÂ±a inicial a mostrar.
+  /// Pestaña inicial a mostrar.
   final int initialTab;
 
   @override
@@ -34,7 +34,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
   }
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  int _selectedTab = 0; // 0 = Ganancias Reales, 1 = ProyecciÃƒÂ³n
+  int _selectedTab = 0; // 0 = Ganancias Reales, 1 = Proyección
   DateTime _startDate = DateTime.now().subtract(const Duration(days: 30));
   DateTime _endDate = DateTime.now();
 

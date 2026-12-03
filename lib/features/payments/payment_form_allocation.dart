@@ -94,9 +94,10 @@ extension _PaymentFormAllocation on _PaymentFormScreenState {
     bool isTotal = false,
   }) {
     Color? color;
-    if (isOverdue && amount > 0) color = AppColors.danger;
-    if (isPrincipal && amount > 0) color = AppColors.success;
-    if (isTotal) color = AppColors.primary;
+    final colorScheme = Theme.of(context).colorScheme;
+    if (isOverdue && amount > 0) color = colorScheme.error;
+    if (isPrincipal && amount > 0) color = colorScheme.secondary;
+    if (isTotal) color = colorScheme.primary;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -108,7 +109,7 @@ extension _PaymentFormAllocation on _PaymentFormScreenState {
             style: isTotal ? AppTypography.titleSmall : AppTypography.bodySmall,
           ),
           AppText(
-            '$_currencySymbol ${_formatMoney(amount)}',
+            '$_currencySymbol ${CurrencyUtils.formatAmount(amount, currencyCode: _selectedLoan?.currencyCode ?? 'NIO')}',
             style:
                 (isTotal ? AppTypography.titleSmall : AppTypography.bodyMedium)
                     .copyWith(
@@ -121,12 +122,9 @@ extension _PaymentFormAllocation on _PaymentFormScreenState {
     );
   }
 
-  String _formatMoney(double amount) {
-    return amount
-        .toStringAsFixed(2)
-        .replaceAllMapped(
-          RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
-          (Match m) => '${m[1]},',
-        );
-  }
+  /// Mantiene el formato monetario común usado por todas las partes del formulario.
+  String _formatMoney(double amount) => CurrencyUtils.formatAmount(
+    amount,
+    currencyCode: _selectedLoan?.currencyCode ?? 'NIO',
+  );
 }

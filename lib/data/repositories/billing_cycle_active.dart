@@ -1,6 +1,6 @@
 part of 'billing_cycle_repository.dart';
 
-/// Consulta del ciclo activo de un prÃ©stamo.
+/// Consulta del ciclo activo de un préstamo.
 mixin BillingCycleActive {
   DatabaseHelper get _databaseHelper;
 

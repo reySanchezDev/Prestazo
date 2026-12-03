@@ -9,14 +9,14 @@ import 'package:prestamos_app/data/providers/payment_frequency_provider.dart';
 
 /// Opciones de ordenamiento para las frecuencias de pago.
 enum FrequencySortOption {
-  /// Ordenar por nombre alfabÃƒÂ©ticamente.
+  /// Ordenar por nombre alfabéticamente.
   name,
 
-  /// Ordenar por intervalo de dÃƒÂ­as.
+  /// Ordenar por intervalo de días.
   days,
 }
 
-/// Pantalla de selecciÃƒÂ³n de frecuencia de pago.
+/// Pantalla de selección de frecuencia de pago.
 class PaymentFrequencySelectionScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [PaymentFrequencySelectionScreen].
   const PaymentFrequencySelectionScreen({super.key});

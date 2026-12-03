@@ -99,7 +99,7 @@ class _ExchangeRateScreenState extends ConsumerState<ExchangeRateScreen> {
           child: const Icon(Icons.currency_exchange, color: AppColors.primary),
         ),
         title: AppText(
-          '${rate.sourceCurrency} â†’ ${rate.targetCurrency}',
+          '${rate.sourceCurrency} → ${rate.targetCurrency}',
           style: AppTypography.titleMedium,
         ),
         subtitle: Column(

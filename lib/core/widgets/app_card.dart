@@ -20,19 +20,19 @@ class AppCard extends StatelessWidget {
     this.trailing,
   });
 
-  /// TÃƒÂ­tulo opcional de la tarjeta.
+  /// Título opcional de la tarjeta.
   final String? title;
 
-  /// SubtÃƒÂ­tulo opcional de la tarjeta.
+  /// Subtítulo opcional de la tarjeta.
   final String? subtitle;
 
   /// Widget principal que se muestra en el cuerpo de la tarjeta.
   final Widget child;
 
-  /// Lista de widgets de acciÃƒÂ³n que se muestran al final de la tarjeta.
+  /// Lista de widgets de acción que se muestran al final de la tarjeta.
   final List<Widget>? actions;
 
-  /// AcciÃƒÂ³n a ejecutar al presionar la tarjeta completa.
+  /// Acción a ejecutar al presionar la tarjeta completa.
   final VoidCallback? onTap;
 
   /// Espaciado interno de la tarjeta.
@@ -44,10 +44,10 @@ class AppCard extends StatelessWidget {
   /// Indica si se debe mostrar el borde de la tarjeta.
   final bool showBorder;
 
-  /// Widget que se muestra antes del tÃƒÂ­tulo.
+  /// Widget que se muestra antes del título.
   final Widget? leading;
 
-  /// Widget que se muestra despuÃƒÂ©s del tÃƒÂ­tulo o al final de la cabecera.
+  /// Widget que se muestra después del título o al final de la cabecera.
   final Widget? trailing;
 
   @override
@@ -157,7 +157,7 @@ class AppCard extends StatelessWidget {
 
 /// Simple stat card for dashboard KPIs
 class AppStatCard extends StatelessWidget {
-  /// Crea un [AppStatCard] para mostrar mÃƒÂ©tricas e indicadores.
+  /// Crea un [AppStatCard] para mostrar métricas e indicadores.
   const AppStatCard({
     required this.label,
     required this.value,
@@ -170,13 +170,13 @@ class AppStatCard extends StatelessWidget {
     this.isTrendPositive = true,
   });
 
-  /// Etiqueta descriptiva del dato estadÃƒÂ­stico.
+  /// Etiqueta descriptiva del dato estadístico.
   final String label;
 
-  /// Valor numÃƒÂ©rico o textual de la estadÃƒÂ­stica.
+  /// Valor numérico o textual de la estadística.
   final String value;
 
-  /// Icono representativo de la mÃƒÂ©trica.
+  /// Icono representativo de la métrica.
   final IconData? icon;
 
   /// Color del icono decorativo.
@@ -185,13 +185,13 @@ class AppStatCard extends StatelessWidget {
   /// Color del texto del valor.
   final Color? valueColor;
 
-  /// AcciÃƒÂ³n al presionar la tarjeta estadÃƒÂ­stica.
+  /// Acción al presionar la tarjeta estadística.
   final VoidCallback? onTap;
 
   /// Texto opcional que indica una tendencia (ej: "+5%").
   final String? trend;
 
-  /// Indica si la tendencia es positiva (ÃƒÂ©xito) o negativa (peligro).
+  /// Indica si la tendencia es positiva (éxito) o negativa (peligro).
   final bool isTrendPositive;
 
   @override

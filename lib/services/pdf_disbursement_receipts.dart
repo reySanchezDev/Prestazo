@@ -40,7 +40,7 @@ mixin _PdfDisbursementReceipts on PdfGeneratorServiceBase {
     );
   }
 
-  /// Genera un recibo de desembolso con plan de pago y lo envÃ­a a la cola de impresiÃ³n.
+  /// Genera un recibo de desembolso con plan de pago y lo envía a la cola de impresión.
   Future<void> generateDisbursementWithPlanReceipt({
     required Loan loan,
     required Customer customer,
@@ -193,5 +193,5 @@ mixin _PdfDisbursementReceipts on PdfGeneratorServiceBase {
     return doc.save();
   }
 
-  /// Genera un PDF del reporte consolidado de todos los prÃ©stamos activos.
+  /// Genera un PDF del reporte consolidado de todos los préstamos activos.
 }

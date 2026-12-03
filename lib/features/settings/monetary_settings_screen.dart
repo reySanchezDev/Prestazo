@@ -14,7 +14,7 @@ import 'package:prestamos_app/features/settings/currency_selection_screen.dart';
 part 'monetary_settings_view.dart';
 part 'monetary_settings_base_section.dart';
 
-/// Pantalla de configuraciÃƒÆ’Ã‚Â³n monetaria.
+/// Pantalla de configuración monetaria.
 class MonetarySettingsScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [MonetarySettingsScreen].
   const MonetarySettingsScreen({super.key});
@@ -215,7 +215,7 @@ class _MonetarySettingsScreenState
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: AppText(
-                  '${S.of(context).capitalConverted}: ${currentCapital.toStringAsFixed(2)} $oldCurrency -> ${newCapital.toStringAsFixed(2)} $newCurrency',
+                  '${S.of(context).capitalConverted}: ${CurrencyUtils.formatAmount(currentCapital, currencyCode: oldCurrency)} $oldCurrency -> ${CurrencyUtils.formatAmount(newCapital, currencyCode: newCurrency)} $newCurrency',
                 ),
               ),
             );

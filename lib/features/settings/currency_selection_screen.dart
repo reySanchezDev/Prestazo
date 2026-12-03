@@ -9,7 +9,7 @@ import 'package:prestamos_app/core/utils/currency_utils.dart';
 import 'package:prestamos_app/core/widgets/widgets.dart';
 import 'package:sealed_currencies/sealed_currencies.dart';
 
-/// Pantalla de selecciÃƒÂ³n de moneda.
+/// Pantalla de selección de moneda.
 class CurrencySelectionScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [CurrencySelectionScreen].
   const CurrencySelectionScreen({
@@ -21,7 +21,7 @@ class CurrencySelectionScreen extends ConsumerStatefulWidget {
   /// Valor inicial seleccionado.
   final String? initialValue;
 
-  /// Indica si la actualizaciÃƒÂ³n debe ser global en el proveedor de moneda del app.
+  /// Indica si la actualización debe ser global en el proveedor de moneda del app.
   final bool isGlobalUpdate;
 
   @override

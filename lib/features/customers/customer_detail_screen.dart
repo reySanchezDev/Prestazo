@@ -20,7 +20,7 @@ class CustomerDetailScreen extends ConsumerWidget {
   /// Crea una instancia de [CustomerDetailScreen].
   const CustomerDetailScreen({required this.customerId, super.key});
 
-  /// Identificador ÃƒÂºnico del cliente.
+  /// Identificador único del cliente.
   final String customerId;
 
   @override

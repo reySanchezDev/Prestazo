@@ -3,6 +3,7 @@ Este archivo es una vitacora de cambios que iremos trabajando a diario, la forma
 
 Para los siguientes puntos lo primero que haras es el punto 6, despues debes hacer punto a punto hasta finalizar. 
 
+**prmiera etapa finalizada.**
 
 List Task:
 
@@ -27,3 +28,30 @@ La tarea encomendada es, hacer una auditoria con respecto al punto uno, lo debes
  6. Debes Leé y analizar y aplicar las rules.md que estan en .agent, YA Que estos puntos no estarian saliendo en este momento , si desde el principio las hubieses seguido y aplicado, pero me has desobedecido y por eso tenemos estos problemas.
 
 esto que te dire no sostituye las rules.md si no que estoy tratando de hacerte entrar en razon y quiero que te comprometas, mira! mis aplcaciones como este "Prestazo" quiero que ganticemos un proyecto bien estructurado y facil de mantener, quiero que se apliquen los buenos principios de progamacion , como por ejemplo la reutilizacion y centralizaciones de codigo(componentes) , facil lectura del coigo, documentacion de todo para garantizar que cualquiera pueda entender el proyecto. 
+
+
+
+
+**Segunda etapa. FINALIZADA**
+
+En esta segunda etapa vamos a atacar los siguientes puntos resultado de las pruebas QA hechas a la ultima version ya con los 6 puntos de la primera etapa finalizada.
+
+1. Pantalla CALCULADORA DE DIVISAS, el campo DE, ahi esa lista desplegable no esta actualizada, nosotros anteriormente hicimos un componente compartido para mostrar las monedas disponibles, ese componete es mas pro, ya que cuenta hasta con un buscador, mientras que el que se esta levantando ahi en ese campo es una version inicial que ni buscador tiene. 
+
+Debes identificar la pantalla y el componente del que te hablo y aplicar la mejora que seria basicamente hacer que se le vante nuestro componente compartido y deves hacer una auditoria sobre todo el inventario de componentes para identificar casos en donde tengamos el mismo caso, no debes asumir que el problema esta solo en la pantalla mencionada, no debes mentir y decir o dar por finalizada este punto sin antes auditar todo y aplicar correcciones escalables.
+
+2. Necesito hagas una auditoria a todos los componentes del sistema donde se muestre al usuario un monto monetario, y que se este mostrando el monto sin separadores de miles, una vez indentificados, haras una proceso centralizado en caso de que no exista aun y este proceso se encargara de tomar todo monto y aplicarle formato correcto para separar miles y puntos decimales.
+
+3. Se encontro que hay un monton de pantallas en donde los textos estan apareciendo con caracteres especiales como por ejemplo en la pantalla de FRECUENCIAS DE PAGO.
+
+Para este caso tambien debes hacer una auditoria para localizar todos los casos y corregirlos ya que son todas las patanllas que presentan este problema.
+
+4. encontre un caso en la pantalla REGISTRAR PAGO en el campo TOTAL APLICADO ese campo en modo oscuro el monto tiene un color apagado y no se ve casi, me llama la atencion por que en l aprimer etapa este caso habia quedado cerrado, Asi que debes hacer una auditoria para encontrar casos como este y aplicar mejoras, y no es simplemente ponerle un color claro y ya, no! recordad que nuestra filosofia es centraliar todo y seguir las rules.md debes ver el esquema de ese campo y ver por que tiene ese color haber si se te quedo fuera en la primer etapa y buscar casos similares, no debes asumir que solo es ese campo, ni minimizar el problema.
+
+
+
+**Tercer etapa**
+
+**Tercera etapa. FINALIZADA**
+
+1. Modificar el apartado de ACERCA DE ubicado en AJUSTES, lo vas a dejar igualito a Vaultix , para dejarlo identico ve a C:\Users\reyre\Aplicaciones\VaulTix  ahi esta el proyecto de vaultix , busca esa secion y ve como esta para que lo dejes igua, lo que pasa es que debo estandarizar mis productos y todos deben decir lo mismo en esa parte. Cuando digo dejarlo igual me refiero a texto, debes mantener el estilo de prestazo y no copiar estilo de vaultix

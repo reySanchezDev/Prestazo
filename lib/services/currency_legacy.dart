@@ -1,6 +1,6 @@
 part of 'currency_service.dart';
 
-/// Compatibilidad de tasas y agregaciÃ³n multi-moneda.
+/// Compatibilidad de tasas y agregación multi-moneda.
 mixin CurrencyLegacyMethods {
   /// Repositorio de tasas de cambio.
   ExchangeRateRepository get _exchangeRateRepo;

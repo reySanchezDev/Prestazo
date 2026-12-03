@@ -58,7 +58,7 @@ mixin BillingCycleSchedule {
           planTermMonths = termValue.toDouble();
         } else if (termUnit.contains('week') || termUnit == 'semanas') {
           planTermMonths = termValue * 7 / 30.0;
-        } else if (termUnit.contains('day') || termUnit == 'dÃ­as') {
+        } else if (termUnit.contains('day') || termUnit == 'días') {
           planTermMonths = termValue / 30.0;
         } else {
           // Default: assume months

@@ -91,7 +91,7 @@ class _FrequencyCard extends ConsumerWidget {
         ),
         title: AppText(frequency.name, style: AppTypography.titleMedium),
         subtitle: AppText(
-          '${frequency.daysInterval} ${S.of(context).daysInterval} â€¢ ${frequency.isActive ? S.of(context).activeFrequency : S.of(context).inactiveFrequency}',
+          '${frequency.daysInterval} ${S.of(context).daysInterval} • ${frequency.isActive ? S.of(context).activeFrequency : S.of(context).inactiveFrequency}',
           style: AppTypography.bodySmall.copyWith(
             color: frequency.isActive ? null : AppColors.danger,
           ),

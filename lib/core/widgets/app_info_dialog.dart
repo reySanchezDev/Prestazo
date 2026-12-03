@@ -17,15 +17,15 @@ void showAppInfoDialog(
   );
 }
 
-/// Widget encargado de renderizar el diÃƒÂ¡logo de informaciÃƒÂ³n con soporte para Markdown.
+/// Widget encargado de renderizar el diálogo de información con soporte para Markdown.
 class AppInfoDialog extends StatelessWidget {
-  /// Crea un [AppInfoDialog] con el tÃƒÂ­tulo e informaciÃƒÂ³n proporcionados.
+  /// Crea un [AppInfoDialog] con el título e información proporcionados.
   const AppInfoDialog({required this.title, required this.info, super.key});
 
-  /// TÃƒÂ­tulo que se muestra en la cabecera del diÃƒÂ¡logo.
+  /// Título que se muestra en la cabecera del diálogo.
   final String title;
 
-  /// Contenido textual del diÃƒÂ¡logo (soporta formato Markdown).
+  /// Contenido textual del diálogo (soporta formato Markdown).
   final String info;
 
   @override

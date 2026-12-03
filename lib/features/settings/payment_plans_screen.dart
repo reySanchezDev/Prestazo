@@ -103,7 +103,7 @@ class _PaymentPlansScreenState extends ConsumerState<PaymentPlansScreen> {
           ),
         ),
         subtitle: AppText(
-          '${plan.installmentsTotal} ${l10n.installments} Ã‚Â· ${plan.monthlyInterestRate.toStringAsFixed(2)}% ${l10n.monthly}',
+          '${plan.installmentsTotal} ${l10n.installments} · ${plan.monthlyInterestRate.toStringAsFixed(2)}% ${l10n.monthly}',
         ),
         trailing: PopupMenuButton<String>(
           onSelected: (value) => _handleMenuAction(value, plan, l10n),

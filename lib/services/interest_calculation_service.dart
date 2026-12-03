@@ -17,8 +17,8 @@ part 'interest_debt_calculation.dart';
 ///
 /// This class is the SINGLE SOURCE OF TRUTH for all loan calculations.
 /// All UI components, validation, and reports MUST use this.
-/// Resultado centralizado de los cÃ¡lculos de un prÃ©stamo.
-/// Esta clase es la Ãºnica fuente de verdad para todos los cÃ¡lculos.
+/// Resultado centralizado de los cálculos de un préstamo.
+/// Esta clase es la única fuente de verdad para todos los cálculos.
 class LoanCalculationResult {
   /// Crea una instancia de [LoanCalculationResult].
   const LoanCalculationResult({
@@ -78,7 +78,7 @@ class LoanCalculationResult {
 typedef InterestCalculationResult = LoanCalculationResult;
 
 /// Result of payment allocation calculation
-/// Resultado de la distribuciÃ³n de un pago.
+/// Resultado de la distribución de un pago.
 class PaymentDistribution {
   /// Crea una instancia de [PaymentDistribution].
   const PaymentDistribution({
@@ -97,15 +97,15 @@ class PaymentDistribution {
   /// Monto destinado a cubrir el capital.
   final double toPrincipal;
 
-  /// Monto sobrante despuÃ©s de la distribuciÃ³n.
+  /// Monto sobrante después de la distribución.
   final double remainingAmount;
 }
 
-/// Servicio centralizado para cÃ¡lculos de intereses.
+/// Servicio centralizado para cálculos de intereses.
 class InterestCalculationService with InterestDebtCalculation {
   InterestCalculationService._();
 
-  /// Instancia Ãºnica (singleton) de [InterestCalculationService].
+  /// Instancia única (singleton) de [InterestCalculationService].
   static final InterestCalculationService instance =
       InterestCalculationService._();
 

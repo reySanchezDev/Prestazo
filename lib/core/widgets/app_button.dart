@@ -3,39 +3,39 @@ import 'package:prestamos_app/core/theme/app_typography.dart';
 import 'package:prestamos_app/core/widgets/widgets.dart';
 
 /// Reusable button component with multiple variants
-/// Variantes disponibles para el botÃƒÂ³n.
+/// Variantes disponibles para el botón.
 enum AppButtonVariant {
-  /// BotÃƒÂ³n principal con color sÃƒÂ³lido primario.
+  /// Botón principal con color sólido primario.
   primary,
 
-  /// BotÃƒÂ³n secundario con color de acento.
+  /// Botón secundario con color de acento.
   secondary,
 
-  /// BotÃƒÂ³n con borde y fondo transparente.
+  /// Botón con borde y fondo transparente.
   outline,
 
-  /// BotÃƒÂ³n de texto plano sin bordes ni fondo.
+  /// Botón de texto plano sin bordes ni fondo.
   text,
 
-  /// BotÃƒÂ³n para acciones destructivas o de error.
+  /// Botón para acciones destructivas o de error.
   danger,
 }
 
-/// TamaÃƒÂ±os predefinidos para el botÃƒÂ³n.
+/// Tamaños predefinidos para el botón.
 enum AppButtonSize {
-  /// TamaÃƒÂ±o pequeÃƒÂ±o (40px de altura).
+  /// Tamaño pequeño (40px de altura).
   small,
 
-  /// TamaÃƒÂ±o estÃƒÂ¡ndar (48px de altura).
+  /// Tamaño estándar (48px de altura).
   medium,
 
-  /// TamaÃƒÂ±o grande (56px de altura).
+  /// Tamaño grande (56px de altura).
   large,
 }
 
-/// BotÃƒÂ³n personalizado que sigue el sistema de diseÃƒÂ±o de la aplicaciÃƒÂ³n.
+/// Botón personalizado que sigue el sistema de diseño de la aplicación.
 class AppButton extends StatelessWidget {
-  /// Crea un [AppButton] con parÃƒÂ¡metros configurables.
+  /// Crea un [AppButton] con parámetros configurables.
   const AppButton({
     required this.label,
     super.key,
@@ -47,25 +47,25 @@ class AppButton extends StatelessWidget {
     this.isFullWidth = false,
   });
 
-  /// Texto que se muestra en el botÃƒÂ³n.
+  /// Texto que se muestra en el botón.
   final String label;
 
-  /// AcciÃƒÂ³n a ejecutar al presionar el botÃƒÂ³n.
+  /// Acción a ejecutar al presionar el botón.
   final VoidCallback? onPressed;
 
-  /// Estilo visual del botÃƒÂ³n.
+  /// Estilo visual del botón.
   final AppButtonVariant variant;
 
-  /// TamaÃƒÂ±o fÃƒÂ­sico del botÃƒÂ³n.
+  /// Tamaño físico del botón.
   final AppButtonSize size;
 
   /// Icono opcional que se muestra antes del texto.
   final IconData? icon;
 
-  /// Indica si el botÃƒÂ³n estÃƒÂ¡ en estado de carga (muestra un spinner).
+  /// Indica si el botón está en estado de carga (muestra un spinner).
   final bool isLoading;
 
-  /// Indica si el botÃƒÂ³n debe ocupar todo el ancho disponible.
+  /// Indica si el botón debe ocupar todo el ancho disponible.
   final bool isFullWidth;
 
   @override

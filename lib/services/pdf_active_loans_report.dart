@@ -125,7 +125,7 @@ mixin _PdfActiveLoansReport on PdfGeneratorServiceBase {
                         color: PdfColors.green100,
                       ),
                       child: pw.Text(
-                        'Total en moneda de visualizaciÃ³n: $currencySymbol ${_formatNumber(displayTotalBalance)}',
+                        'Total en moneda de visualización: $currencySymbol ${_formatNumber(displayTotalBalance)}',
                         style: pw.TextStyle(
                           fontSize: 10,
                           fontWeight: pw.FontWeight.bold,
@@ -157,7 +157,7 @@ mixin _PdfActiveLoansReport on PdfGeneratorServiceBase {
           pw.TableHelper.fromTextArray(
             headers: [
               s.dateLabel.replaceAll(':', ''),
-              'NÂ° PrÃ©stamo',
+              'N° Préstamo',
               'DNI',
               s.clientLabel.replaceAll(':', ''),
               'Moneda',

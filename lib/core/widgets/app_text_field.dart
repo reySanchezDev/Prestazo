@@ -42,7 +42,7 @@ class AppTextField extends StatelessWidget {
   /// Texto de ayuda debajo del campo.
   final String? helperText;
 
-  /// Texto de error (si hay una validaciÃƒÂ³n fallida).
+  /// Texto de error (si hay una validación fallida).
   final String? errorText;
 
   /// Controlador para gestionar el texto.
@@ -51,19 +51,19 @@ class AppTextField extends StatelessWidget {
   /// Tipo de teclado que se muestra.
   final TextInputType keyboardType;
 
-  /// Indica si el texto debe ocultarse (ej: contraseÃƒÂ±as).
+  /// Indica si el texto debe ocultarse (ej: contraseñas).
   final bool obscureText;
 
-  /// Indica si el campo estÃƒÂ¡ habilitado.
+  /// Indica si el campo está habilitado.
   final bool enabled;
 
   /// Indica si el campo es de solo lectura.
   final bool readOnly;
 
-  /// Cantidad mÃƒÂ¡xima de lÃƒÂ­neas (null para multilÃƒÂ­nea ilimitado).
+  /// Cantidad máxima de líneas (null para multilínea ilimitado).
   final int? maxLines;
 
-  /// Cantidad mÃƒÂ¡xima de caracteres permitidos.
+  /// Cantidad máxima de caracteres permitidos.
   final int? maxLength;
 
   /// Icono opcional al inicio del campo.
@@ -72,28 +72,28 @@ class AppTextField extends StatelessWidget {
   /// Widget opcional al final del campo.
   final Widget? suffix;
 
-  /// FunciÃƒÂ³n llamada cuando cambia el texto.
+  /// Función llamada cuando cambia el texto.
   final ValueChanged<String>? onChanged;
 
-  /// FunciÃƒÂ³n llamada al tocar el campo.
+  /// Función llamada al tocar el campo.
   final VoidCallback? onTap;
 
-  /// FunciÃƒÂ³n de validaciÃƒÂ³n del formulario.
+  /// Función de validación del formulario.
   final FormFieldValidator<String>? validator;
 
-  /// Lista de formateadores de entrada (ej: mÃƒÂ¡scaras).
+  /// Lista de formateadores de entrada (ej: máscaras).
   final List<TextInputFormatter>? inputFormatters;
 
   /// Nodo de enfoque para gestionar el foco manualmente.
   final FocusNode? focusNode;
 
-  /// AcciÃƒÂ³n a ejecutar en el teclado (ej: done, search).
+  /// Acción a ejecutar en el teclado (ej: done, search).
   final TextInputAction? textInputAction;
 
-  /// FunciÃƒÂ³n llamada al presionar "acciÃƒÂ³n" en el teclado.
+  /// Función llamada al presionar "acción" en el teclado.
   final ValueChanged<String>? onSubmitted;
 
-  /// Prefijo textual estÃƒÂ¡tico (ej: "$ ").
+  /// Prefijo textual estático (ej: "$ ").
   final String? prefixText;
 
   @override
@@ -190,10 +190,10 @@ class AppMoneyField extends StatelessWidget {
   /// Validador de formulario.
   final FormFieldValidator<String>? validator;
 
-  /// SÃƒÂ­mbolo de moneda a mostrar como prefijo (ej: "$").
+  /// Símbolo de moneda a mostrar como prefijo (ej: "$").
   final String currencyCode;
 
-  /// SÃƒÂ­mbolo explÃƒÂ­cito; si se omite se resuelve desde [currencyCode].
+  /// Símbolo explícito; si se omite se resuelve desde [currencyCode].
   final String? currencySymbol;
 
   @override
@@ -219,7 +219,7 @@ class AppMoneyField extends StatelessWidget {
 
 /// Search input field
 class AppSearchField extends StatelessWidget {
-  /// Crea un [AppSearchField] con botÃƒÂ³n de limpieza incluido.
+  /// Crea un [AppSearchField] con botón de limpieza incluido.
   const AppSearchField({
     super.key,
     this.hint,
@@ -231,13 +231,13 @@ class AppSearchField extends StatelessWidget {
   /// Texto de sugerencia (por defecto "Buscar...").
   final String? hint;
 
-  /// Controlador del texto de bÃƒÂºsqueda.
+  /// Controlador del texto de búsqueda.
   final TextEditingController? controller;
 
-  /// Callback cuando el texto de bÃƒÂºsqueda cambia.
+  /// Callback cuando el texto de búsqueda cambia.
   final ValueChanged<String>? onChanged;
 
-  /// Callback cuando se presiona el botÃƒÂ³n de limpiar "X".
+  /// Callback cuando se presiona el botón de limpiar "X".
   final VoidCallback? onClear;
 
   @override

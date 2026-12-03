@@ -54,7 +54,7 @@ mixin CobrarNotifierQueries {
         args.add(todayStr);
 
       case CobrarFilter.upcoming:
-        // PrÃƒÂ©stamos con ciclos que vencen hoy o en el futuro cercano (segÃƒÂºn advanceDays)
+        // Préstamos con ciclos que vencen hoy o en el futuro cercano (según advanceDays)
         // EXCLUYE clientes que tengan cualquier ciclo vencido pendiente
         query = '''
           SELECT 

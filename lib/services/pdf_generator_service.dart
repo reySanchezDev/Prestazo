@@ -18,7 +18,7 @@ import 'package:prestamos_app/data/models/payment_allocation.dart';
 import 'package:printing/printing.dart';
 import 'package:sealed_currencies/sealed_currencies.dart';
 
-/// Servicio encargado de la generaciÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³n de documentos PDF (recibos, estados de cuenta, reportes).
+/// Servicio encargado de la generación de documentos PDF (recibos, estados de cuenta, reportes).
 
 part 'pdf_loan_statement.dart';
 part 'pdf_payment_receipts.dart';

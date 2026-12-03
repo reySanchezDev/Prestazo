@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prestamos_app/core/localization/locale_provider.dart';
 import 'package:prestamos_app/core/theme/app_typography.dart';
+import 'package:prestamos_app/core/utils/currency_utils.dart';
 import 'package:prestamos_app/core/widgets/widgets.dart';
 import 'package:prestamos_app/data/providers/providers.dart';
 import 'package:sealed_currencies/sealed_currencies.dart';
@@ -147,14 +148,12 @@ class _CurrencyCalculatorModalState
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: _buildCurrencyPicker(
+                child: CurrencyPickerField(
                   label: l10n.from,
                   value: _sourceCurrency,
                   onChanged: (val) {
-                    if (val != null) {
-                      setState(() => _sourceCurrency = val);
-                      _loadRate();
-                    }
+                    setState(() => _sourceCurrency = val);
+                    _loadRate();
                   },
                 ),
               ),
@@ -191,14 +190,12 @@ class _CurrencyCalculatorModalState
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: _buildCurrencyPicker(
+                child: CurrencyPickerField(
                   label: l10n.to,
                   value: _targetCurrency,
                   onChanged: (val) {
-                    if (val != null) {
-                      setState(() => _targetCurrency = val);
-                      _loadRate();
-                    }
+                    setState(() => _targetCurrency = val);
+                    _loadRate();
                   },
                 ),
               ),
@@ -221,7 +218,10 @@ class _CurrencyCalculatorModalState
                 AppText(l10n.estimatedResult, variant: TextVariant.labelMedium),
                 const SizedBox(height: 8),
                 AppText(
-                  _calculatedResult.toStringAsFixed(2),
+                  CurrencyUtils.formatAmount(
+                    _calculatedResult,
+                    currencyCode: _targetCurrency,
+                  ),
                   variant: TextVariant.headlineMedium,
                   style: AppTypography.headlineMedium.copyWith(
                     color: theme.colorScheme.primary,
@@ -255,42 +255,6 @@ class _CurrencyCalculatorModalState
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildCurrencyPicker({
-    required String label,
-    required String value,
-    required ValueChanged<String?> onChanged,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AppText(label, variant: TextVariant.labelMedium),
-        const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
-          initialValue: FiatCurrency.list.any((c) => c.code == value)
-              ? value
-              : null,
-          isExpanded: true,
-          decoration: const InputDecoration(
-            border: OutlineInputBorder(),
-            contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-          ),
-          items: [
-            ...FiatCurrency.list.map(
-              (currency) => DropdownMenuItem(
-                value: currency.code,
-                child: AppText(
-                  '${currency.code} - ${currency.name}',
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ),
-          ],
-          onChanged: onChanged,
-        ),
-      ],
     );
   }
 }

@@ -45,8 +45,8 @@ extension _LoanFormSubmission on _LoanFormScreenState {
                   S
                       .of(context)
                       .loanAmountExceedsAvailableCapital(
-                        '$currencySymbol ${principal.toStringAsFixed(2)}',
-                        '$currencySymbol ${saldoDisponible.toStringAsFixed(2)}',
+                        '$currencySymbol ${CurrencyUtils.formatAmount(principal, currencyCode: _selectedCurrencyCode)}',
+                        '$currencySymbol ${CurrencyUtils.formatAmount(saldoDisponible, currencyCode: _selectedCurrencyCode)}',
                       ),
                 ),
                 backgroundColor: Theme.of(context).colorScheme.error,
@@ -62,7 +62,7 @@ extension _LoanFormSubmission on _LoanFormScreenState {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: const AppText(
-                'La fecha de desembolso no puede ser mayor a un aÃƒÆ’Ã‚Â±o de antigÃƒÆ’Ã‚Â¼edad.',
+                'La fecha de desembolso no puede ser mayor a un año de antigüedad.',
               ),
               backgroundColor: Theme.of(context).colorScheme.error,
             ),
@@ -105,13 +105,13 @@ extension _LoanFormSubmission on _LoanFormScreenState {
                           : AppColors.warning,
                     ),
                     const SizedBox(width: 8),
-                    const Expanded(child: AppText('PrÃƒÆ’Ã‚Â©stamo Activo')),
+                    const Expanded(child: AppText('Préstamo Activo')),
                   ],
                 ),
                 content: const AppText(
-                  'Este cliente ya tiene un prÃƒÆ’Ã‚Â©stamo activo.\n\n'
-                  'Para permitir mÃƒÆ’Ã‚Âºltiples prÃƒÆ’Ã‚Â©stamos por cliente, '
-                  'habilite la opciÃƒÆ’Ã‚Â³n en ConfiguraciÃƒÆ’Ã‚Â³n ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ PolÃƒÆ’Ã‚Â­ticas del Negocio.',
+                  'Este cliente ya tiene un préstamo activo.\n\n'
+                  'Para permitir múltiples préstamos por cliente, '
+                  'habilite la opción en Configuración → Políticas del Negocio.',
                 ),
                 actions: [
                   ElevatedButton(
@@ -132,13 +132,13 @@ extension _LoanFormSubmission on _LoanFormScreenState {
             principal < _selectedPlan!.minAmount!) {
           hasError = true;
           errorMessage =
-              'El monto es inferior al mÃƒÆ’Ã‚Â­nimo permitido por el plan (${_selectedPlan!.minAmount}).';
+              'El monto es inferior al mínimo permitido por el plan (${_selectedPlan!.minAmount}).';
         }
         if (_selectedPlan!.maxAmount != null &&
             principal > _selectedPlan!.maxAmount!) {
           hasError = true;
           errorMessage =
-              'El monto excede el mÃƒÆ’Ã‚Â¡ximo permitido por el plan (${_selectedPlan!.maxAmount}).';
+              'El monto excede el máximo permitido por el plan (${_selectedPlan!.maxAmount}).';
         }
         if (hasError) {
           if (mounted) {
@@ -152,7 +152,7 @@ extension _LoanFormSubmission on _LoanFormScreenState {
                       color: Theme.of(context).colorScheme.error,
                     ),
                     const SizedBox(width: 8),
-                    const AppText('Monto InvÃƒÆ’Ã‚Â¡lido'),
+                    const AppText('Monto Inválido'),
                   ],
                 ),
                 content: AppText(errorMessage),
@@ -206,7 +206,7 @@ extension _LoanFormSubmission on _LoanFormScreenState {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: const AppText('PrÃƒÆ’Ã‚Â©stamo creado exitosamente'),
+                content: const AppText('Préstamo creado exitosamente'),
                 backgroundColor: Theme.of(context).brightness == Brightness.dark
                     ? AppColors.successDark
                     : AppColors.success,

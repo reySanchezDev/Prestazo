@@ -1408,7 +1408,7 @@ class SEn extends S {
   String get cycleConcluding => 'Cycle Concluding';
 
   @override
-  String get aboutTitle => 'About Prestazo';
+  String get aboutTitle => 'About';
 
   @override
   String get aboutVersion => 'Version';
@@ -1419,6 +1419,69 @@ class SEn extends S {
   @override
   String get aboutDescription =>
       'Prestazo is an app designed to simplify your personal loan management. With Prestazo, you can keep total control over your customers, credits, and collections, all from the palm of your hand.';
+
+  @override
+  String get aboutPresentationDescription =>
+      'Meet the creator of Prestazo, his experience as a developer, and the projects that are part of his work.';
+
+  @override
+  String get aboutPresentationSubtitle => 'Meet the creator of Prestazo';
+
+  @override
+  String get aboutAuthorName => 'Reynaldo Sánchez';
+
+  @override
+  String get aboutAuthorRole => 'PRESTAZO CREATOR';
+
+  @override
+  String get aboutAuthorProfession => 'Full Stack Developer';
+
+  @override
+  String get aboutAuthorBio =>
+      'Software developer focused on building applications and business systems that solve real needs, with attention to security, quality, and user experience.';
+
+  @override
+  String get aboutCompanyBio =>
+      'Co-founder of Quantix Software, a company dedicated to developing its own products and technology solutions for businesses.';
+
+  @override
+  String get aboutConnectTitle => 'CONNECT WITH ME';
+
+  @override
+  String get aboutPortfolioTitle => 'Professional portfolio';
+
+  @override
+  String get aboutPortfolioSubtitle => 'Projects and experience';
+
+  @override
+  String get aboutLinkedInTitle => 'LinkedIn';
+
+  @override
+  String get aboutLinkedInSubtitle => 'Professional background';
+
+  @override
+  String get aboutGithubTitle => 'GitHub';
+
+  @override
+  String get aboutGithubSubtitle => 'Development and repositories';
+
+  @override
+  String get aboutQuantixTitle => 'Quantix Software';
+
+  @override
+  String get aboutQuantixSubtitle => 'Company official website';
+
+  @override
+  String get aboutQuantixBlogTitle => 'Quantix Blog';
+
+  @override
+  String get aboutQuantixBlogSubtitle => 'Ideas, products, and technology';
+
+  @override
+  String get aboutDesignedBy => 'Designed and developed by Reynaldo Sánchez';
+
+  @override
+  String get aboutLinkOpenError => 'The link could not be opened.';
 
   @override
   String get featureCustomers => 'Manage your customer portfolio easily.';

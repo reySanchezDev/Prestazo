@@ -16,19 +16,19 @@ class AppEmptyState extends StatelessWidget {
     this.onAction,
   });
 
-  /// Icono descriptivo del estado vacÃƒÂ­o.
+  /// Icono descriptivo del estado vacío.
   final IconData icon;
 
-  /// TÃƒÂ­tulo principal del mensaje de estado vacÃƒÂ­o.
+  /// Título principal del mensaje de estado vacío.
   final String title;
 
   /// Mensaje secundario detallado (opcional).
   final String? message;
 
-  /// Etiqueta para un botÃƒÂ³n de acciÃƒÂ³n (opcional).
+  /// Etiqueta para un botón de acción (opcional).
   final String? actionLabel;
 
-  /// FunciÃƒÂ³n a ejecutar cuando se presiona el botÃƒÂ³n de acciÃƒÂ³n.
+  /// Función a ejecutar cuando se presiona el botón de acción.
   final VoidCallback? onAction;
 
   @override
@@ -117,13 +117,13 @@ class AppError extends StatelessWidget {
   /// Crea un [AppError] para mostrar advertencias o fallos.
   const AppError({super.key, this.title, this.message, this.onRetry});
 
-  /// TÃƒÂ­tulo del error.
+  /// Título del error.
   final String? title;
 
   /// Mensaje detallado del error (opcional).
   final String? message;
 
-  /// FunciÃƒÂ³n opcional para reintentar la operaciÃƒÂ³n fallida.
+  /// Función opcional para reintentar la operación fallida.
   final VoidCallback? onRetry;
 
   @override

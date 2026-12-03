@@ -21,12 +21,12 @@ part 'loan_detail_summary.dart';
 part 'loan_detail_lists.dart';
 part 'loan_detail_payment_card.dart';
 
-/// Pantalla de detalle de prÃƒÆ’Ã‚Â©stamo.
+/// Pantalla de detalle de préstamo.
 class LoanDetailScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [LoanDetailScreen].
   const LoanDetailScreen({required this.loanId, super.key});
 
-  /// Identificador ÃƒÆ’Ã‚Âºnico del prÃƒÆ’Ã‚Â©stamo a mostrar.
+  /// Identificador único del préstamo a mostrar.
   final String loanId;
 
   @override

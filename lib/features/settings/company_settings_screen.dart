@@ -10,7 +10,7 @@ import 'package:prestamos_app/data/providers/providers.dart';
 
 part 'company_settings_fields.dart';
 
-/// Pantalla de configuraciÃƒÂ³n de datos de la empresa.
+/// Pantalla de configuración de datos de la empresa.
 class CompanySettingsScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [CompanySettingsScreen].
   const CompanySettingsScreen({super.key});

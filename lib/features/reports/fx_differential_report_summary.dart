@@ -49,7 +49,7 @@ extension _FxDifferentialReportSummary on _FxDifferentialReportScreenState {
           ),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 8),
-            child: AppText('Ã¢Ë†â€™'),
+            child: AppText('−'),
           ),
           Expanded(
             child: InkWell(

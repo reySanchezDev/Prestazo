@@ -1416,7 +1416,7 @@ class SEs extends S {
   String get cycleConcluding => 'Ciclo Por Concluir';
 
   @override
-  String get aboutTitle => 'Acerca de Prestazo';
+  String get aboutTitle => 'Acerca de';
 
   @override
   String get aboutVersion => 'Versión';
@@ -1427,6 +1427,69 @@ class SEs extends S {
   @override
   String get aboutDescription =>
       'Prestazo es una aplicación diseñada para simplificar la gestión de tus préstamos personales. Con Prestazo, puedes mantener un control total sobre tus clientes, créditos y cobros, todo desde la palma de tu mano.';
+
+  @override
+  String get aboutPresentationDescription =>
+      'Conocé al creador de Prestazo, su experiencia como desarrollador y los proyectos que forman parte de su trabajo.';
+
+  @override
+  String get aboutPresentationSubtitle => 'Conocé al creador de Prestazo';
+
+  @override
+  String get aboutAuthorName => 'Reynaldo Sánchez';
+
+  @override
+  String get aboutAuthorRole => 'CREADOR DE PRESTAZO';
+
+  @override
+  String get aboutAuthorProfession => 'Desarrollador Full Stack';
+
+  @override
+  String get aboutAuthorBio =>
+      'Desarrollador de software enfocado en construir aplicaciones y sistemas empresariales que resuelven necesidades reales, con atención a la seguridad, la calidad y la experiencia de uso.';
+
+  @override
+  String get aboutCompanyBio =>
+      'Cofundador de Quantix Software, empresa dedicada al desarrollo de productos propios y soluciones tecnológicas para empresas.';
+
+  @override
+  String get aboutConnectTitle => 'CONECTÁ CONMIGO';
+
+  @override
+  String get aboutPortfolioTitle => 'Portafolio profesional';
+
+  @override
+  String get aboutPortfolioSubtitle => 'Proyectos y experiencia';
+
+  @override
+  String get aboutLinkedInTitle => 'LinkedIn';
+
+  @override
+  String get aboutLinkedInSubtitle => 'Trayectoria profesional';
+
+  @override
+  String get aboutGithubTitle => 'GitHub';
+
+  @override
+  String get aboutGithubSubtitle => 'Desarrollo y repositorios';
+
+  @override
+  String get aboutQuantixTitle => 'Quantix Software';
+
+  @override
+  String get aboutQuantixSubtitle => 'Sitio oficial de la empresa';
+
+  @override
+  String get aboutQuantixBlogTitle => 'Blog de Quantix';
+
+  @override
+  String get aboutQuantixBlogSubtitle => 'Ideas, productos y tecnología';
+
+  @override
+  String get aboutDesignedBy => 'Diseñado y desarrollado por Reynaldo Sánchez';
+
+  @override
+  String get aboutLinkOpenError => 'No se pudo abrir el enlace.';
 
   @override
   String get featureCustomers => 'Gestiona tu cartera de clientes fácilmente.';

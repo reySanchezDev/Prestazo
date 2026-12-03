@@ -9,6 +9,7 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:prestamos_app/core/localization/locale_provider.dart';
+import 'package:prestamos_app/core/utils/currency_utils.dart';
 import 'package:prestamos_app/data/models/app_settings.dart';
 import 'package:prestamos_app/data/models/billing_cycle.dart';
 import 'package:prestamos_app/data/models/customer.dart';
@@ -79,7 +80,8 @@ class WhatsAppService {
 
       // Share via WhatsApp with PDF attached (using translations)
       final currencyFormat =
-          '$currencySymbol ${loan.principalOriginal.toStringAsFixed(2)}';
+          '$currencySymbol '
+          '${CurrencyUtils.formatAmount(loan.principalOriginal, currencyCode: loan.currencyCode)}';
       final message = s.whatsAppDisbursementMsg(
         customer.fullName,
         loan.loanNumber ?? '',
@@ -136,7 +138,8 @@ class WhatsAppService {
 
       // Share via WhatsApp with PDF attached
       final currencyFormat =
-          '$currencySymbol ${loan.principalOriginal.toStringAsFixed(2)}';
+          '$currencySymbol '
+          '${CurrencyUtils.formatAmount(loan.principalOriginal, currencyCode: loan.currencyCode)}';
       final message = s.whatsAppDisbursementMsg(
         customer.fullName,
         loan.loanNumber ?? '',
@@ -200,7 +203,8 @@ class WhatsAppService {
 
       // Share via WhatsApp with PDF attached
       final currencyFormat =
-          '$currencySymbol ${payment.amount.toStringAsFixed(2)}';
+          '$currencySymbol '
+          '${CurrencyUtils.formatAmount(payment.amount, currencyCode: payment.paymentCurrency)}';
 
       // We might need a specific message for payment receipt
       // For now reusing a similar pattern or adding a new translation if needed

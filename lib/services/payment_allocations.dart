@@ -1,6 +1,6 @@
 part of 'payment_service.dart';
 
-/// Algoritmo de asignaciÃ³n de pagos y sus dependencias de dominio.
+/// Algoritmo de asignación de pagos y sus dependencias de dominio.
 extension PaymentServiceAllocations on PaymentService {
   /// Calculate suggested allocations for a payment amount
   ///

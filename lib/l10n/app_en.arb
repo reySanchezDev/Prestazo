@@ -1876,7 +1876,7 @@
   "@cycleConcluding": {
     "description": "Title for the cycle expiration warning dialog"
   },
-  "aboutTitle": "About Prestazo",
+  "aboutTitle": "About",
   "@aboutTitle": {
     "description": "Title for the app information screen"
   },
@@ -1892,6 +1892,26 @@
   "@aboutDescription": {
     "description": "Detailed description of the app's purpose"
   },
+  "aboutPresentationDescription": "Meet the creator of Prestazo, his experience as a developer, and the projects that are part of his work.",
+  "aboutPresentationSubtitle": "Meet the creator of Prestazo",
+  "aboutAuthorName": "Reynaldo Sánchez",
+  "aboutAuthorRole": "PRESTAZO CREATOR",
+  "aboutAuthorProfession": "Full Stack Developer",
+  "aboutAuthorBio": "Software developer focused on building applications and business systems that solve real needs, with attention to security, quality, and user experience.",
+  "aboutCompanyBio": "Co-founder of Quantix Software, a company dedicated to developing its own products and technology solutions for businesses.",
+  "aboutConnectTitle": "CONNECT WITH ME",
+  "aboutPortfolioTitle": "Professional portfolio",
+  "aboutPortfolioSubtitle": "Projects and experience",
+  "aboutLinkedInTitle": "LinkedIn",
+  "aboutLinkedInSubtitle": "Professional background",
+  "aboutGithubTitle": "GitHub",
+  "aboutGithubSubtitle": "Development and repositories",
+  "aboutQuantixTitle": "Quantix Software",
+  "aboutQuantixSubtitle": "Company official website",
+  "aboutQuantixBlogTitle": "Quantix Blog",
+  "aboutQuantixBlogSubtitle": "Ideas, products, and technology",
+  "aboutDesignedBy": "Designed and developed by Reynaldo Sánchez",
+  "aboutLinkOpenError": "The link could not be opened.",
   "featureCustomers": "Manage your customer portfolio easily.",
   "@featureCustomers": {
     "description": "Marketing bullet point for customer management"

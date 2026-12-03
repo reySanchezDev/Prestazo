@@ -10,7 +10,7 @@ import 'package:prestamos_app/data/providers/cobrar_provider.dart';
 
 part 'cobrar_customer_due_card.dart';
 
-/// Pantalla "A Cobrar" - Pantalla operacional principal para prÃƒÂ©stamos prÃƒÂ³ximos a cobrar.
+/// Pantalla "A Cobrar" - Pantalla operacional principal para préstamos próximos a cobrar.
 class CobrarScreen extends ConsumerStatefulWidget {
   /// Crea una instancia de [CobrarScreen].
   const CobrarScreen({super.key});

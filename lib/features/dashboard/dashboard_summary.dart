@@ -2,6 +2,11 @@ part of 'dashboard_screen.dart';
 
 /// Today's dashboard summary widgets.
 extension _DashboardSummary on _DashboardScreenState {
+  String _formatNumber(double value) => CurrencyUtils.formatAmount(
+    value,
+    currencyCode: ref.read(currencyProvider).code,
+  );
+
   Widget _buildTodaySummary(
     BuildContext context,
     DashboardStats stats,
@@ -111,13 +116,4 @@ extension _DashboardSummary on _DashboardScreenState {
     );
   }
 
-  String _formatNumber(double value) {
-    // Basic format for the "of X" string
-    return value
-        .toStringAsFixed(2)
-        .replaceAllMapped(
-          RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
-          (Match m) => '${m[1]},',
-        );
-  }
 }

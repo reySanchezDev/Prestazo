@@ -5,7 +5,7 @@ import 'package:prestamos_app/core/theme/app_colors.dart';
 import 'package:prestamos_app/core/theme/app_typography.dart';
 import 'package:prestamos_app/core/widgets/widgets.dart';
 
-/// Pantalla de selecciÃƒÂ³n de paÃƒÂ­s.
+/// Pantalla de selección de país.
 class CountrySelectionScreen extends StatefulWidget {
   /// Crea una instancia de [CountrySelectionScreen].
   const CountrySelectionScreen({super.key});

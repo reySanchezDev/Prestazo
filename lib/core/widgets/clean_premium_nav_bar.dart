@@ -5,12 +5,12 @@ import 'package:prestamos_app/core/widgets/widgets.dart';
 
 part 'clean_premium_nav_bar_support.dart';
 
-/// Barra de navegaciÃƒÂ³n premium refinada.
+/// Barra de navegación premium refinada.
 ///
 /// Basada en la estructura estable pero con efectos visuales premium:
 /// - Animaciones de lift y bounce en iconos.
 /// - Efecto de onda (pulse) doble.
-/// - DiseÃƒÂ±o Nocturne Emerald.
+/// - Diseño Nocturne Emerald.
 class CleanPremiumNavBar extends StatefulWidget {
   /// Crea una instancia de [CleanPremiumNavBar].
   const CleanPremiumNavBar({
@@ -20,7 +20,7 @@ class CleanPremiumNavBar extends StatefulWidget {
     super.key,
   });
 
-  /// ÃƒÂndice del elemento actualmente seleccionado.
+  /// Índice del elemento actualmente seleccionado.
   final int currentIndex;
 
   /// Lista de elementos a mostrar en la barra.
@@ -35,7 +35,7 @@ class CleanPremiumNavBar extends StatefulWidget {
 
 class _CleanPremiumNavBarState extends State<CleanPremiumNavBar>
     with TickerProviderStateMixin {
-  // Controladores para la animaciÃƒÂ³n de selecciÃƒÂ³n (bounce/lift)
+  // Controladores para la animación de selección (bounce/lift)
   late List<AnimationController> _iconControllers;
 
   // Controladores para el efecto de onda (pulse)
@@ -66,7 +66,7 @@ class _CleanPremiumNavBarState extends State<CleanPremiumNavBar>
 
     _setupPulseAnimations();
 
-    // Iniciar animaciÃƒÂ³n del ÃƒÂ­cono actual al arranque
+    // Iniciar animación del ícono actual al arranque
     if (widget.currentIndex < _iconControllers.length) {
       _iconControllers[widget.currentIndex].forward();
     }

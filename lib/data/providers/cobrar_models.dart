@@ -4,7 +4,7 @@ part of 'cobrar_provider.dart';
 
 /// Summarizes the outstanding balance for a customer.
 class CustomerDueInfo {
-  /// Crea una instancia de [CustomerDueInfo] con la informaciÃƒÂ³n de deuda del cliente.
+  /// Crea una instancia de [CustomerDueInfo] con la información de deuda del cliente.
   const CustomerDueInfo({
     required this.customerId,
     required this.customerName,
@@ -24,7 +24,7 @@ class CustomerDueInfo {
     this.lastPaymentDate,
   });
 
-  /// Identificador ÃƒÂºnico del cliente.
+  /// Identificador único del cliente.
   final String customerId;
 
   /// Nombre completo del cliente.
@@ -33,43 +33,43 @@ class CustomerDueInfo {
   /// Alias o nombre corto (opcional).
   final String? alias;
 
-  /// TelÃƒÂ©fono de contacto.
+  /// Teléfono de contacto.
   final String? phone;
 
-  /// Frecuencia de facturaciÃƒÂ³n.
+  /// Frecuencia de facturación.
   final String billingFrequency;
 
   /// Saldo total de capital pendiente.
   final double totalCapitalBalance;
 
-  /// InterÃƒÂ©s total esperado.
+  /// Interés total esperado.
   final double totalInterestExpected;
 
-  /// InterÃƒÂ©s total pendiente de pago.
+  /// Interés total pendiente de pago.
   final double totalInterestPending;
 
-  /// InterÃƒÂ©s total ya pagado.
+  /// Interés total ya pagado.
   final double totalInterestPaid;
 
-  /// Monto total de cuotas pendientes (para prÃƒÂ©stamos con plan).
+  /// Monto total de cuotas pendientes (para préstamos con plan).
   final double totalInstallmentAmount;
 
-  /// Indica si el cliente tiene prÃƒÂ©stamos sin plan de pago.
+  /// Indica si el cliente tiene préstamos sin plan de pago.
   final bool hasSimpleLoans;
 
-  /// Indica si el cliente tiene prÃƒÂ©stamos con plan de pago.
+  /// Indica si el cliente tiene préstamos con plan de pago.
   final bool hasPlanLoans;
 
-  /// Fecha del ÃƒÂºltimo pago realizado.
+  /// Fecha del último pago realizado.
   final DateTime? lastPaymentDate;
 
-  /// Cantidad de dÃƒÂ­as de retraso.
+  /// Cantidad de días de retraso.
   final int daysOverdue;
 
-  /// Indica si el cliente estÃƒÂ¡ legalmente en mora (ej: > 7 dÃƒÂ­as).
+  /// Indica si el cliente está legalmente en mora (ej: > 7 días).
   final bool isInMora;
 
-  /// Lista de deudas individuales por prÃƒÂ©stamo.
+  /// Lista de deudas individuales por préstamo.
   final List<LoanDueInfo> loans;
 
   /// Nombre a mostrar (alias si existe, si no el nombre real).
@@ -78,7 +78,7 @@ class CustomerDueInfo {
 
 /// Model for loan due data
 class LoanDueInfo {
-  /// Crea informaciÃƒÂ³n detallada de deuda para un prÃƒÂ©stamo especÃƒÂ­fico.
+  /// Crea información detallada de deuda para un préstamo específico.
   const LoanDueInfo({
     required this.loanId,
     required this.principalBalance,
@@ -90,29 +90,29 @@ class LoanDueInfo {
     this.hasPlan = false,
   });
 
-  /// ID del prÃƒÂ©stamo.
+  /// ID del préstamo.
   final String loanId;
 
-  /// NÃƒÂºmero de prÃƒÂ©stamo descriptivo.
+  /// Número de préstamo descriptivo.
   final String? loanNumber;
 
   /// Saldo actual de capital.
   final double principalBalance;
 
-  /// InterÃƒÂ©s total esperado para este prÃƒÂ©stamo.
+  /// Interés total esperado para este préstamo.
   final double interestExpected;
 
-  /// InterÃƒÂ©s pendiente de pago.
+  /// Interés pendiente de pago.
   final double interestPending;
 
-  /// Fecha del prÃƒÂ³ximo vencimiento (si aplica).
-  /// Fecha del prÃƒÂ³ximo vencimiento (si aplica).
+  /// Fecha del próximo vencimiento (si aplica).
+  /// Fecha del próximo vencimiento (si aplica).
   final DateTime? nextDueDate;
 
-  /// Valor de la cuota pendiente (para prÃƒÂ©stamos con plan).
+  /// Valor de la cuota pendiente (para préstamos con plan).
   final double installmentAmount;
 
-  /// Indica si este prÃƒÂ©stamo tiene plan de pagos.
+  /// Indica si este préstamo tiene plan de pagos.
   final bool hasPlan;
 }
 
